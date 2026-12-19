@@ -663,11 +663,14 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 .CFPHeroVisual .bot-name-tag{margin-bottom:4px!important;}
 @media(max-width:640px){.VPNavScreen{top:64px!important;padding:15px 16px 30px!important;}.VPNavScreen .mobile-section>a{min-height:50px!important;padding:11px 12px!important;}.VPNavScreen .mobile-nav-link-text{font-size:15px!important;}.bot-name-tag{font-size:11px!important;}}
 
-/* Mobile appearance selector: full-width Dark / Light / OLED segments. */
-.VPNavScreen .mobile-appearance{width:100%!important;}
-.VPNavScreen .mobile-appearance>button{display:block!important;width:100%!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;}
-.VPNavScreen .mobile-appearance .theme-track{position:relative!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;width:100%!important;height:48px!important;box-sizing:border-box!important;flex:1 1 100%!important;padding:3px!important;border:1px solid var(--vp-c-divider)!important;border-radius:9px!important;background:var(--vp-c-bg-soft)!important;}
-.VPNavScreen .mobile-appearance .theme-track>span{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;color:var(--vp-c-text-2)!important;font-size:14px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important;}
-.VPNavScreen .mobile-appearance .theme-track>i{position:absolute!important;z-index:1!important;left:3px!important;top:3px!important;width:calc((100% - 6px)/3)!important;height:calc(100% - 6px)!important;border-radius:6px!important;background:var(--vp-c-brand-1)!important;transition:transform .18s ease!important;}
-html[data-theme="dark"] .VPNavScreen .mobile-appearance .theme-track>span:nth-child(1),html[data-theme="light"] .VPNavScreen .mobile-appearance .theme-track>span:nth-child(2),html[data-theme="oled"] .VPNavScreen .mobile-appearance .theme-track>span:nth-child(3){color:#fff!important;}
-@media(max-width:640px){.VPNavScreen .mobile-appearance .theme-track{height:50px!important;}.VPNavScreen .mobile-appearance .theme-track>span{font-size:15px!important;}}
+
+/* Light mode: give the complete CFP skin/command showcase a deep teal surface. */
+html[data-theme="light"] .CFPHeroVisual,html.light .CFPHeroVisual{background:#17343d!important;border-color:#315963!important;color:#f5fbfc!important;}
+html[data-theme="light"] .CFPHeroVisual .bot-preview{border-color:rgba(224,245,247,.22)!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-head,html.light .CFPHeroVisual .terminal-head{color:#c1d8dc!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-hint,html.light .CFPHeroVisual .terminal-hint{color:#d1e2e5!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-platform,html.light .CFPHeroVisual .terminal-platform{color:#e3f1f3!important;border-color:#55737b!important;background:rgba(255,255,255,.06)!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-command,html.light .CFPHeroVisual .terminal-command{background:#f7fafb!important;border-color:#d2e0e3!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-command code,html.light .CFPHeroVisual .terminal-command code{color:#1b3036!important;}
+html[data-theme="light"] .CFPHeroVisual .terminal-foot,html.light .CFPHeroVisual .terminal-foot{color:#c1d8dc!important;}
+html[data-theme="light"] .CFPHeroVisual .bot-name-tag,html.light .CFPHeroVisual .bot-name-tag{display:inline-block!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-family:ui-monospace,Consolas,monospace!important;font-weight:800!important;text-shadow:1px 1px 0 #07191e,-1px -1px 0 #07191e,1px -1px 0 #07191e,-1px 1px 0 #07191e,0 2px 5px rgba(0,0,0,.8)!important;box-shadow:none!important;}
