@@ -60,12 +60,25 @@
   const contentWidth = document.getElementById("content-width"), contentOut = document.getElementById("content-width-value");
   const mode = document.getElementById("layout-mode");
   const applyWidth = () => {
-    if (pageWidth) { root.style.setProperty("--page-max", pageWidth.value + "px"); if (pageOut) pageOut.textContent = pageWidth.value + "px"; }
-    if (contentWidth) { root.style.setProperty("--content-max", contentWidth.value + "px"); if (contentOut) contentOut.textContent = contentWidth.value + "px"; }
-    if (mode) root.dataset.layout = mode.value;
+    const selectedMode = mode?.value || "centered";
+    if (mode) root.dataset.layout = selectedMode;
+    if (pageWidth) {
+      const maxWidth = selectedMode === "wide" ? 1480 : selectedMode === "full" ? 1600 : Number(pageWidth.value);
+      if (selectedMode !== "centered") pageWidth.value = String(maxWidth);
+      root.style.setProperty("--page-max", selectedMode === "full" ? "100vw" : maxWidth + "px");
+      if (pageOut) pageOut.textContent = maxWidth + "px";
+    }
+    if (contentWidth) {
+      root.style.setProperty("--content-max", contentWidth.value + "px");
+      if (contentOut) contentOut.textContent = contentWidth.value + "px";
+    }
   };
-  [pageWidth, contentWidth, mode].forEach(control => control?.addEventListener("input", applyWidth));
-  if (mode) mode.addEventListener("change", applyWidth);
+  pageWidth?.addEventListener("input", () => {
+    if (mode && mode.value !== "centered") mode.value = "centered";
+    applyWidth();
+  });
+  contentWidth?.addEventListener("input", applyWidth);
+  mode?.addEventListener("change", applyWidth);
   document.getElementById("spotlight-toggle")?.addEventListener("change", event => document.body.classList.toggle("spotlight-mode", event.target.checked));
 
   document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
