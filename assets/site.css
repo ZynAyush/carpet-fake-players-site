@@ -617,3 +617,24 @@ html[data-theme="light"] .theme-track>i{transform:translateX(100%)!important;}
 html[data-theme="oled"] .theme-track>i{transform:translateX(200%)!important;}
 html[data-theme="dark"] .theme-track>span:nth-child(1),html[data-theme="light"] .theme-track>span:nth-child(2),html[data-theme="oled"] .theme-track>span:nth-child(3){color:#fff!important;}
 @media(max-width:640px){.cfp-skin-panel{min-height:292px!important;}.cfp-skin-render.skin-stage,.cfp-skin-render.skin-stage .cfp-skin-viewer{width:190px!important;height:250px!important;min-height:250px!important;}}
+
+
+/* Responsive brand links: fixed-size marks and unconstrained labels. */
+.VPNavFlyout .VPNavMenu{width:min(304px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important;box-sizing:border-box!important;overflow-x:hidden!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink{width:100%!important;min-width:0!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;align-items:center!important;column-gap:8px!important;width:100%!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important;padding:9px 10px!important;overflow:hidden!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a>.mobile-brand-label{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a>.mobile-brand-label>svg.brand-icon,.VPNavScreen .mobile-brand-label>svg.brand-icon{display:block!important;position:static!important;width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;min-height:18px!important;max-height:18px!important;flex:none!important;aspect-ratio:1/1!important;overflow:visible!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a>span:last-child{display:block!important;width:16px!important;min-width:16px!important;text-align:center!important;white-space:nowrap!important;flex:none!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a>.mobile-brand-label{color:var(--vp-c-text-1)!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a .brand-modrinth,.VPNavScreen a[href*="modrinth.com"] .brand-modrinth{color:#1BD96A!important;fill:#1BD96A!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a .brand-discord,.VPNavScreen a[href*="discord.gg"] .brand-discord{color:#5865F2!important;fill:#5865F2!important;}
+.VPNavFlyout .VPNavMenu .VPMenuLink>a .brand-github,.VPNavScreen a[href*="github.com"] .brand-github{color:var(--vp-c-text-1)!important;fill:currentColor!important;}
+.VPNavScreen .VPMenuLink{width:100%!important;min-width:0!important;}
+.VPNavScreen .VPMenuLink>a{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;column-gap:8px!important;align-items:center!important;width:100%!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important;padding:10px 8px!important;overflow:hidden!important;}
+.VPNavScreen .VPMenuLink>a>.mobile-brand-label{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;}
+.VPNavScreen .VPMenuLink>a>span:last-child{width:16px!important;min-width:16px!important;text-align:center!important;white-space:nowrap!important;}
+.VPNavScreen .VPMenuLink>a>.mobile-brand-label>svg.brand-icon{width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;min-height:18px!important;max-height:18px!important;flex:none!important;aspect-ratio:1/1!important;}
+@media(max-width:959px){.VPNavFlyout .VPNavMenu{width:min(320px,calc(100vw - 24px))!important;right:0!important;}}
+@media(max-width:640px){.VPNavScreen{padding-left:16px!important;padding-right:16px!important;}.VPNavScreen .VPMenuLink>a{min-height:48px!important;padding:10px 8px!important;}.VPNavFlyout .VPNavMenu{max-height:min(68vh,480px)!important;}}
+@media(max-width:360px){.VPNavScreen .mobile-brand-label,.VPNavFlyout .mobile-brand-label{font-size:12px!important;gap:8px!important;}.VPNavFlyout .VPNavMenu{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;}}
