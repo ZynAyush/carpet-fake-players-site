@@ -562,3 +562,17 @@ html.light .VPFooter{background:linear-gradient(180deg,#f1f5fc 0%,#fff 88%)!impo
 .VPSidebar .nav{padding-top:14px;}
 @media(max-width:959px){.cfp-skin-sidebar-panel{display:none;}.VPNavScreen .cfp-skin-panel{margin:8px 0 22px;grid-template-columns:112px minmax(0,1fr);}.VPNavScreen .cfp-skin-render{height:136px;}.VPNavScreen .cfp-skin-viewer{width:112px;height:136px;}}
 @media(max-width:480px){.VPNavScreen .cfp-skin-panel{grid-template-columns:94px minmax(0,1fr);gap:10px;padding:10px;}.VPNavScreen .cfp-skin-render{height:120px;}.VPNavScreen .cfp-skin-viewer{width:94px;height:120px;}}
+
+
+/* Official social brand marks and one mobile appearance control. */
+.VPSocialLinks .VPSocialLink{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;}
+.brand-icon{display:block;width:19px;height:19px;flex:0 0 19px;}
+.VPSocialLinks .brand-icon{width:19px;height:19px;}
+.mobile-brand-label{display:inline-flex;align-items:center;gap:10px;min-width:0;}
+.VPNavScreen .brand-icon{width:17px;height:17px;flex:0 0 17px;}
+.VPNavScreen a[href*="modrinth.com"] .brand-icon{color:#1bd96a;}
+.VPNavScreen a[href*="github.com"] .brand-icon{color:var(--vp-c-text-1);}
+.VPNavScreen a[href*="discord.gg"] .brand-icon{color:#5865f2;}
+.VPSocialLinks a[aria-label="Modrinth"] .brand-icon{color:#1bd96a;}
+.VPSocialLinks a[aria-label="GitHub"] .brand-icon{color:var(--vp-c-text-1);}
+.VPSocialLinks a[aria-label="Discord"] .brand-icon{color:#5865f2;}
