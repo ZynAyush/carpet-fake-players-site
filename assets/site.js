@@ -121,36 +121,6 @@
   renderResults("");
   document.querySelectorAll(".DocSearch-Result").forEach(a=>a.addEventListener("click",()=>closeSearch()));
 
-  const modeInputs=[...document.querySelectorAll("[name='layout-mode']")];
-  const pageWidth=document.querySelector("#VPPageWidth");
-  const contentWidth=document.querySelector("#VPContentWidth");
-  const pageOutput=document.querySelector("#VPPageWidthValue");
-  const contentOutput=document.querySelector("#VPContentWidthValue");
-  const layoutModes={expand:"expand",sidebar:"sidebar",adjustable:"adjustable",original:"original"};
-  const applyLayout=()=>{
-    const selected=modeInputs.find(x=>x.checked)?.value||"original";
-    root.dataset.layout=selected;
-    const page=Number(pageWidth?.value||100),content=Number(contentWidth?.value||80);
-    root.style.setProperty("--vp-page-max",selected==="original"?"1089px":selected==="sidebar"?"100%":(page/100*100)+"%");
-    root.style.setProperty("--vp-content-width",selected==="expand"?"min(688px,100%)":(content/100*100)+"%");
-    if(selected==="original"){
-      root.style.setProperty("--vp-page-max","1089px");
-      root.style.setProperty("--vp-content-width","688px");
-    }
-    if(pageOutput)pageOutput.textContent=page+"%";
-    if(contentOutput)contentOutput.textContent=content+"%";
-    write("cfp-layout",selected);
-  };
-  const savedLayout=read("cfp-layout","original");
-  modeInputs.forEach(i=>{i.checked=i.value===savedLayout;i.addEventListener("change",applyLayout)});
-  [pageWidth,contentWidth].forEach(i=>i?.addEventListener("input",()=>{const adjustable=modeInputs.find(x=>x.value==="adjustable");if(adjustable)adjustable.checked=true;applyLayout()}));
-  applyLayout();
-
-  document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
-    const text=button.getAttribute("data-copy")||"";
-    try{await navigator.clipboard.writeText(text);button.textContent="Copied"}catch(_){button.textContent="Copy failed"}
-    setTimeout(()=>button.textContent="Copy",1200);
-  }));
   document.querySelectorAll(".VPDocSection pre").forEach(pre=>{
     if(pre.parentElement?.classList.contains("VPCodeBlock"))return;
     const wrap=document.createElement("div");wrap.className="VPCodeBlock";

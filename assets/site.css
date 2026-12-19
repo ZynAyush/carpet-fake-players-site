@@ -205,17 +205,6 @@ html.light .VPSwitchAppearance .check{transform:translateX(19px);background:var(
 .VPNavMenu a,.VPNavMenu button{width:100%;min-height:34px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:7px;background:transparent;color:var(--vp-c-text-2);font-size:12px;text-align:left;cursor:pointer}
 .VPNavMenu a:hover,.VPNavMenu button:hover{background:var(--vp-c-bg-soft);color:var(--vp-c-text-1)}
 .VPNavMenu .active{color:var(--vp-c-brand-1)}
-.VPNolebaseEnhancedReadabilitiesMenu .VPNavMenu{width:300px;padding:13px}
-.layout-heading{font-size:12px;font-weight:650;color:var(--vp-c-text-1);margin:3px 0 9px}
-.layout-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;background:var(--vp-c-bg-soft);border-radius:8px}
-.layout-modes label{min-height:39px;display:grid;place-items:center;border-radius:6px;cursor:pointer;color:var(--vp-c-text-3)}
-.layout-modes label:has(input:checked){background:var(--vp-c-bg-elv);color:var(--vp-c-brand-1);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.layout-modes input{position:absolute;opacity:0;pointer-events:none}
-.layout-control{margin-top:13px}
-.layout-control .row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:5px;color:var(--vp-c-text-2);font-size:11px}
-.layout-control output{font:10px var(--vp-mono);color:var(--vp-c-brand-1)}
-.layout-control input{width:100%;accent-color:var(--vp-c-brand-1)}
-.layout-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--vp-c-divider);color:var(--vp-c-text-3);font-size:10px;line-height:1.5}
 .VPDocSearch{width:min(640px,calc(100% - 24px));max-height:min(78vh,680px);padding:0;border:1px solid var(--vp-c-divider);border-radius:12px;background:var(--vp-c-bg-elv);color:var(--vp-c-text-1);box-shadow:0 28px 90px rgba(0,0,0,.5)}
 .VPDocSearch::backdrop{background:rgba(5,7,11,.66);backdrop-filter:blur(3px)}
 .DocSearch-Form{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--vp-c-divider)}
