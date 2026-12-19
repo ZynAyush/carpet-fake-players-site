@@ -19,6 +19,7 @@
     const labels={dark:"Dark",light:"Light",oled:"OLED"};
     document.querySelectorAll("[data-theme-toggle]").forEach(b=>{
       b.title=`Appearance: ${labels[next]}. Switch to ${labels[nextMode]}.`;
+      b.dataset.theme=next;
       b.setAttribute("aria-label",b.title);
       b.setAttribute("aria-pressed","true");
       const text=b.querySelector("[data-theme-label]");if(text)text.textContent=labels[next];
@@ -212,22 +213,40 @@
   }));
 })();
 
-// Full-body Bot_ZynAyush model in the mobile navigation panel.
+// Render the real 64x64 player skin as a complete front-facing Minecraft model.
 (() => {
-  const canvases = document.querySelectorAll(".cfp-skin-viewer");
-  if (!canvases.length) return;
-  const render = () => {
-    if (!window.skinview3d) return;
-    canvases.forEach(canvas => {
-      if (canvas.dataset.initialized) return;
-      canvas.dataset.initialized = "true";
-      try {
-        const viewer = new skinview3d.SkinViewer({canvas,width:220,height:300,skin:"/carpet-fake-players-site/assets/zynayush-skin.png?v=10"});
-        viewer.controls.enableRotate = false; viewer.controls.enableZoom = false;
-        viewer.playerObject.rotation.y = 0;
-        viewer.camera.position.set(0,17,43); viewer.camera.lookAt(0,16,0); viewer.render();
-      } catch (error) { canvas.closest(".cfp-skin-render")?.classList.add("skin-render-fallback"); }
-    });
+  const skinUrl = "/carpet-fake-players-site/assets/zynayush-skin.png?v=11";
+  const initialized = new WeakMap();
+  const createViewer = (canvas) => {
+    if (!window.skinview3d || initialized.has(canvas)) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return; // wait until the mobile menu is visible
+    try {
+      const width = Math.round(rect.width * (window.devicePixelRatio > 1 ? 1 : 1));
+      const height = Math.round(rect.height * (window.devicePixelRatio > 1 ? 1 : 1));
+      const viewer = new skinview3d.SkinViewer({canvas, width, height});
+      viewer.controls.enableRotate = false;
+      viewer.controls.enableZoom = false;
+      viewer.playerObject.rotation.y = 0;
+      viewer.camera.position.set(0, 16, 52);
+      viewer.camera.lookAt(0, 16, 0);
+      viewer.zoom = 0.78;
+      initialized.set(canvas, viewer);
+      viewer.loadSkin(skinUrl).catch(() => canvas.closest(".cfp-skin-render,.bot-preview")?.classList.add("skin-render-fallback"));
+      if (typeof viewer.resize === "function") viewer.resize();
+    } catch (error) {
+      canvas.closest(".cfp-skin-render,.bot-preview")?.classList.add("skin-render-fallback");
+    }
   };
-  if (window.skinview3d) render(); else window.addEventListener("load",render,{once:true});
+  const renderVisible = () => document.querySelectorAll(".cfp-skin-viewer").forEach(createViewer);
+  const boot = () => {
+    renderVisible();
+    const nav = document.querySelector("[data-mobile-nav]");
+    if (nav && "MutationObserver" in window) {
+      new MutationObserver(() => { if (nav.classList.contains("open")) requestAnimationFrame(() => requestAnimationFrame(renderVisible)); })
+        .observe(nav, {attributes:true, attributeFilter:["class"]});
+    }
+    window.addEventListener("resize", renderVisible, {passive:true});
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, {once:true}); else boot();
 })();
