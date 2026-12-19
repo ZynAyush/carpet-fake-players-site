@@ -8,7 +8,8 @@
 <meta property="og:description" content="Server-side fake players for Paper and Purpur.">
 <meta property="og:image" content="https://cdn.modrinth.com/data/L8evXdbb/b25c16734bd08689176496c551555b85061075b8_96.webp">
 <link rel="icon" type="image/svg+xml" href="/carpet-fake-players-site/assets/cfp-mark.svg">
-<link rel="stylesheet" href="/carpet-fake-players-site/assets/site.css?v=5">
+<script>try{const t=localStorage.getItem("cfp-theme");if(["dark","light","oled"].includes(t)){document.documentElement.className=t;document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t==="light"?"light":"dark";}}catch(e){}</script>
+<link rel="stylesheet" href="/carpet-fake-players-site/assets/site.css?v=6">
 <title>Carpet Fake Players</title>
 </head>
 <body>
@@ -19,7 +20,7 @@
    <div class="container">
     <div class="title VPNavBarTitle">
      <a class="title" href="/carpet-fake-players-site/" aria-label="Carpet Fake Players home">
-      <img class="logo" src="/carpet-fake-players-site/assets/cfp-mark.svg" alt="" width="27" height="27">
+      <img class="logo skin-head-logo" src="/carpet-fake-players-site/assets/zynayush-head.png" alt="ZynAyush Minecraft skin head" width="32" height="32">
       <span>Carpet Fake Players</span>
      </a>
     </div>
@@ -72,6 +73,7 @@
  </div>
 </header>
 <nav class="VPNavScreen" data-mobile-nav aria-label="Mobile navigation">
+ <div class="mobile-section mobile-appearance"><div class="mobile-label">Appearance</div><button type="button" data-theme-toggle aria-label="Cycle appearance: Dark, Light, OLED" title="Cycle appearance: Dark, Light, OLED"><span data-theme-label>Appearance</span><span class="mobile-theme-value">Dark / Light / OLED</span></button></div>
  <div class="mobile-section"><div class="mobile-label">Navigation</div>
   <a href="/carpet-fake-players-site/">Home <span>↗</span></a>
   <a href="/carpet-fake-players-site/docs/">Wiki <span>↗</span></a>
@@ -113,7 +115,7 @@
      <div class="CFPHeroVisual">
       <div class="bot-preview" aria-label="Bot ZynAyush skin preview">
        <span class="bot-name-tag">Bot_ZynAyush</span>
-       <canvas id="cfpSkinCanvas" width="128" height="150" role="img" aria-label="ZynAyush Minecraft skin in a standing pose"></canvas>
+       <img class="skin-head-hero" src="/carpet-fake-players-site/assets/zynayush-head.png" width="128" height="128" alt="ZynAyush Minecraft skin head">
       </div>
       <div class="terminal" aria-label="Common Carpet Fake Players commands">
        <div class="terminal-head"><span>COMMAND PREVIEW</span><span class="terminal-platform">PAPER / PURPUR</span></div>
@@ -151,7 +153,5 @@
  </div>
 </div>
 <footer class="VPFooter"><div class="container"><span>Carpet Fake Players · Paper &amp; Purpur</span><nav class="footer-links"><a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Modrinth</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">Discord</a><a href="/carpet-fake-players-site/changelog/">Changelog</a></nav></div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js" defer></script>
-<script src="/carpet-fake-players-site/assets/site.js?v=5" defer></script>
+<script src="/carpet-fake-players-site/assets/site.js?v=6" defer></script>
 </body></html>
