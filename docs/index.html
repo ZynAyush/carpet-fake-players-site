@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1b1f">
+<meta name="description" content="Carpet Fake Players documentation: installation, commands, permissions, configuration, compatibility and troubleshooting.">
+<link rel="icon" type="image/svg+xml" href="../assets/cfp-mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<title>Documentation — Carpet Fake Players</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-button mobile-sidebar-toggle" type="button" aria-label="Open documentation menu" data-sidebar-open>☰</button>
+    <a class="brand" href="index.html" aria-label="Carpet Fake Players home">
+      <img class="brand-mark" src="assets/cfp-mark.svg" alt="" width="34" height="34">
+      <span class="brand-copy"><span class="brand-name">Carpet Fake Players</span><span class="brand-sub">Paper &amp; Purpur</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" data-route="home">Overview</a>
+      <a href="docs/" data-route="docs">Documentation</a>
+      <a href="changelog/" data-route="changelog">Releases</a>
+      <a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">Source ↗</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-button" type="button" data-search-open aria-label="Search documentation"><span>⌕</span><span class="search-text">Search documentation</span><kbd class="shortcut">Ctrl K</kbd></button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">◐</button>
+      <a class="button primary small" href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Download ↗</a>
+    </div>
+  </div>
+  <nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="index.html">Overview</a><a href="docs/">Documentation</a><a href="changelog/">Releases</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players">Source code ↗</a>
+  </nav>
+</header>
+<div class="mobile-sidebar-backdrop" data-sidebar-backdrop></div>
+<div class="doc-layout">
+<aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-group"><div class="sidebar-label">Getting started</div>
+    <a class="sidebar-link active" href="#overview" data-section="overview"><span class="side-mark">⌂</span>Overview</a>
+    <a class="sidebar-link" href="#installation" data-section="installation"><span class="side-mark">01</span>Installation</a>
+    <a class="sidebar-link" href="#first-steps" data-section="first-steps"><span class="side-mark">02</span>First steps</a>
+  </div>
+  <div class="sidebar-group"><div class="sidebar-label">Reference</div>
+    <a class="sidebar-link" href="#commands" data-section="commands"><span class="side-mark">/</span>Commands</a>
+    <a class="sidebar-link" href="#permissions" data-section="permissions"><span class="side-mark">⌘</span>Permissions</a>
+    <a class="sidebar-link" href="#configuration" data-section="configuration"><span class="side-mark">⚙</span>Configuration</a>
+    <a class="sidebar-link" href="#compatibility" data-section="compatibility"><span class="side-mark">◇</span>Compatibility</a>
+  </div>
+  <div class="sidebar-group"><div class="sidebar-label">More</div>
+    <a class="sidebar-link" href="#build" data-section="build"><span class="side-mark">⌁</span>Build from source</a>
+    <a class="sidebar-link" href="#troubleshooting" data-section="troubleshooting"><span class="side-mark">?</span>Troubleshooting</a>
+    <a class="sidebar-link" href="#security" data-section="security"><span class="side-mark">◇</span>Release verification</a>
+  </div>
+  <div class="sidebar-group"><div class="sidebar-label">Project links</div>
+    <a class="sidebar-link" href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener"><span class="side-mark">↗</span>Modrinth downloads</a>
+    <a class="sidebar-link" href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener"><span class="side-mark">↗</span>Source repository</a>
+    <a class="sidebar-link" href="https://github.com/ZynAyush/Carpet-Fake-Players/issues" target="_blank" rel="noopener"><span class="side-mark">↗</span>Report an issue</a>
+  </div>
+</aside>
+<main id="main" class="doc-main">
+<article class="doc-article">
+<div class="doc-kicker">Carpet Fake Players · Documentation</div>
+<h1 class="doc-title">Documentation</h1>
+<p class="doc-lede">Everything you need to install, configure and operate Carpet Fake Players on Paper and Purpur.</p>
+<div class="doc-meta"><span>Paper / Purpur</span><span>Java 25</span><span>Updated for current published builds</span></div>
+<div class="doc-banner"><strong>Start with the matching Minecraft build.</strong><span>Version-specific server internals are not interchangeable. Download the JAR that matches your exact Minecraft version.</span><div class="inline-links"><a href="https://modrinth.com/plugin/carpetfakeplayer/versions" target="_blank" rel="noopener">Browse Modrinth versions ↗</a><a href="#compatibility">Compatibility table →</a></div></div>
+
+<section class="doc-section" id="overview">
+<h2>What is Carpet Fake Players?</h2>
+<p>Carpet Fake Players is a Paper and Purpur plugin for spawning and managing server-side fake players. Players can manage bots they own when granted the relevant permissions; server operators retain administrative controls.</p>
+<p>It provides player-like server behaviour for testing, automation and server workflows: inventories, equipment, item pickup, combat actions, item use, skins, gravity, collision, knockback and rejoining.</p>
+<div class="note"><strong>Platform clarification.</strong> The plugin name contains “Carpet”, but this project is distributed as a Paper/Purpur plugin. It is not a Fabric Carpet mod.</div>
+</section>
+
+<section class="doc-section" id="installation">
+<h2>Installation</h2>
+<ol>
+<li>Confirm your Minecraft version and that the server software is Paper or Purpur.</li>
+<li>Use Java 25 for the published builds.</li>
+<li>Open the <a href="https://modrinth.com/plugin/carpetfakeplayer/versions" target="_blank" rel="noopener">Modrinth version list</a> and select the matching Minecraft version.</li>
+<li>Stop the server and make a backup before replacing an existing plugin file.</li>
+<li>Place the downloaded JAR in the server's <code>plugins/</code> directory.</li>
+<li>Start the server and review the generated <code>plugins/Carpet Fake Players/config.yml</code>.</li>
+<li>Grant permissions deliberately. Test configuration changes on a staging server where possible.</li>
+</ol>
+<div class="note"><strong>Do not mix builds.</strong> A JAR for Minecraft 26.3 is not a substitute for the 26.4 build. The plugin uses version-specific server internals.</div>
+</section>
+
+<section class="doc-section" id="first-steps">
+<h2>First steps</h2>
+<p>The command root is <code>/bot</code>. A normal player needs the relevant player permissions to control their own bots. Operators have the administrative permissions by default.</p>
+<pre><code><span class="code-comment"># Spawn a bot using the configured default name</span>
+/bot spawn
+
+<span class="code-comment"># Spawn a named bot</span>
+/bot spawn FarmBot
+
+<span class="code-comment"># Inspect a bot</span>
+/bot info FarmBot
+
+<span class="code-comment"># Remove a bot</span>
+/bot kill FarmBot</code></pre>
+<p>If a player owns exactly one active bot, supported bot-control commands can target it without a name. When they own multiple bots, specify the name to select the intended bot.</p>
+</section>
+
+<section class="doc-section" id="commands">
+<h2>Command reference</h2>
+<p>Command availability can vary by Minecraft build. The lists below describe commands documented by the current project README and version-specific source notes. Use <code>/bot help</code> only if your server version exposes it; it is not listed in the documented command set.</p>
+<h3>Bot management</h3>
+<pre><code>/bot spawn [name]
+/bot kill [name|all]
+/bot rejoin [name]
+/bot info [name]
+/bot hotbar [name] &lt;0-8&gt;
+/bot offhand [name] &lt;0-35&gt;
+/bot offhand [name] clear
+/bot drop [name]
+/bot dropstack [name]
+/bot dropinv [name]
+/bot sneak [name] on|off
+/bot skin [name] &lt;player&gt;
+/bot reload</code></pre>
+<h3>Combat</h3>
+<pre><code>/bot attack [name]
+/bot attack [name] single
+/bot attack [name] continuously
+/bot attack [name] interval &lt;ticks&gt;
+/bot attack [name] stop</code></pre>
+<h3>Item use</h3>
+<pre><code>/bot use [name]
+/bot use [name] single
+/bot use [name] continuously
+/bot use [name] interval &lt;ticks&gt;
+/bot use [name] stop</code></pre>
+<h3>Original bots</h3>
+<pre><code>/bot original spawn &lt;name&gt;
+/bot original grant &lt;player&gt;
+/bot original revoke &lt;player&gt;</code></pre>
+<p><strong>Action modes:</strong> single-action mode is the default. Continuous and interval-based actions run through the server tick loop. Use <code>stop</code> to end a repeating action.</p>
+<h3>Version notes</h3>
+<p>The 26.1.x and 26.3 source READMEs list <code>/bot mine</code> and its action modes. The 26.2 source README does not list that command, so check the exact build's source notes and plugin metadata before relying on it.</p>
+<pre><code>/bot mine [name] [single|continuously|interval &lt;ticks&gt;|stop]</code></pre>
+</section>
+
+<section class="doc-section" id="permissions">
+<h2>Permissions</h2>
+<p>Permission defaults below are taken from the versioned <code>plugin.yml</code> metadata in the source repository. Parent permissions include child nodes as declared there.</p>
+<table>
+<thead><tr><th>Permission</th><th>Purpose</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>bot.*</code></td><td>Parent node for all plugin permissions</td><td>false</td></tr>
+<tr><td><code>bot.admin</code></td><td>Administrative controls</td><td>op</td></tr>
+<tr><td><code>bot.player</code></td><td>Normal controls for bots owned by the player</td><td>false</td></tr>
+<tr><td><code>bot.action</code></td><td>Attack and item-use actions</td><td>false</td></tr>
+<tr><td><code>bot.use</code></td><td>Standard controls for owned bots</td><td>false</td></tr>
+<tr><td><code>bot.rejoin</code></td><td>Rejoin the player's own saved bot</td><td>false</td></tr>
+<tr><td><code>bot.kill-other</code></td><td>Remove another player's bot</td><td>op</td></tr>
+<tr><td><code>bot.original</code></td><td>Create protected original bots</td><td>op</td></tr>
+<tr><td><code>bot.original.grant</code></td><td>Grant or revoke original-bot access through LuckPerms</td><td>op</td></tr>
+<tr><td><code>bot.reload</code></td><td>Reload plugin configuration</td><td>op</td></tr>
+<tr><td><code>bot.mine</code></td><td>Administrator-only mining action</td><td>op</td></tr>
+</tbody></table>
+<p><code>bot.admin</code> includes the administrative child permissions declared in the plugin metadata. <code>bot.player</code> includes normal owned-bot and rejoin permissions. <code>bot.action</code> includes normal use permission. Ownership checks are separate from permission checks: a general command permission does not automatically grant control over another player's bot.</p>
+</section>
+
+<section class="doc-section" id="configuration">
+<h2>Configuration</h2>
+<p>On first run, the plugin creates a <code>config.yml</code> in its plugin data directory. The current 26.3 source defaults include the following key values:</p>
+<pre><code>enabled: true
+debug: false
+
+limits:
+  max-bots: 50
+  max-bots-per-player: 3
+
+spawn:
+  default-name-prefix: "BOT_"
+  persistent-by-default: false
+  game-mode: SURVIVAL
+  invulnerable: false
+  collidable: true
+  glowing: false
+  gravity: true
+  can-pickup-items: true
+
+physics:
+  enabled: true
+
+hunger:
+  attack: true
+  use: true
+
+rejoin:
+  enabled: true
+  persist-after-restart: true</code></pre>
+<h3>Configuration groups</h3>
+<ul>
+<li><strong>limits:</strong> global and per-owner live bot limits.</li>
+<li><strong>spawn:</strong> naming prefix, persistence, game mode, gravity, collision and pickup defaults.</li>
+<li><strong>physics / attributes:</strong> normal player-like tick behaviour, health, movement, attack speed and knockback resistance.</li>
+<li><strong>pickup / hand-sync:</strong> item pickup behaviour and visible equipment synchronization.</li>
+<li><strong>death / kill / rejoin:</strong> inventory retention, saved bot snapshots and restore behaviour.</li>
+<li><strong>attack / use / mine:</strong> action reach, enablement and fallback behaviour.</li>
+<li><strong>messages / logging:</strong> join, leave and advancement messages, plus console logging.</li>
+<li><strong>LuckPerms / AuthMe:</strong> optional integration behaviour.</li>
+</ul>
+<p>Most settings are applied after a restart. The plugin clamps selected values to configured safe ranges; read the comments in your generated configuration file before changing limits or physics settings.</p>
+</section>
+
+<section class="doc-section" id="compatibility">
+<h2>Compatibility</h2>
+<table><thead><tr><th>Minecraft</th><th>Server software</th><th>Java</th><th>Availability</th></tr></thead><tbody>
+<tr><td>26.4 / 26.4.1</td><td>Paper / Purpur</td><td>25</td><td>Published on Modrinth</td></tr>
+<tr><td>26.3</td><td>Paper / Purpur</td><td>25</td><td>Published on Modrinth</td></tr>
+<tr><td>26.2</td><td>Paper / Purpur</td><td>25</td><td>Published on Modrinth</td></tr>
+<tr><td>26.1.x</td><td>Paper / Purpur</td><td>25</td><td>Published on Modrinth</td></tr>
+</tbody></table>
+<p>Folia, Spigot and standalone Bukkit are not listed as supported platforms. The source repository currently contains separate source folders for 26.1, 26.2 and 26.3. The latest 26.4 build is listed on Modrinth; use its published download and version metadata when selecting the file.</p>
+<div class="inline-links"><a href="https://modrinth.com/plugin/carpetfakeplayer/versions" target="_blank" rel="noopener">Current release list ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">Source folders ↗</a></div>
+</section>
+
+<section class="doc-section" id="build">
+<h2>Build from source</h2>
+<p>Each Minecraft target has a separate Gradle project. Use JDK 25 and run the build from the source folder matching the target Minecraft version.</p>
+<h3>Windows</h3><pre><code>.gradlew.bat clean build</code></pre>
+<h3>Linux / macOS</h3><pre><code>./gradlew clean build</code></pre>
+<p>The resulting JAR is written to that source project's <code>build/libs/</code> directory. Build each version separately and test it on the matching Paper or Purpur version. A successful local build is not a substitute for a server compatibility test.</p>
+<div class="inline-links"><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.1-source" target="_blank" rel="noopener">26.1 source ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.2-source" target="_blank" rel="noopener">26.2 source ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.3-source" target="_blank" rel="noopener">26.3 source ↗</a></div>
+</section>
+
+<section class="doc-section" id="troubleshooting">
+<h2>Troubleshooting</h2>
+<h3>Plugin does not load</h3><p>Confirm the server is Paper or Purpur, the JAR matches your Minecraft version, and the server is running Java 25. Check the full startup log for the first plugin exception.</p>
+<h3>Command is unknown or missing</h3><p>Confirm the plugin loaded successfully and that you have the required permission. Command availability can differ between version-specific builds; review the source README for the folder that matches your server.</p>
+<h3>Permission denied</h3><p>Check both the permission node and bot ownership. Permission to use a command does not automatically allow a player to manage another player's bot.</p>
+<h3>Bot does not rejoin or persist</h3><p>Review <code>rejoin.enabled</code>, <code>rejoin.persist-after-restart</code>, the bot's persistent setting and the relevant inventory/kill settings in the generated configuration.</p>
+<h3>Bot behaviour differs from a real player</h3><p>Review the <code>physics</code>, <code>collision</code>, <code>knockback</code>, <code>pickup</code> and <code>hand-sync</code> settings. Some behaviours are explicitly configurable.</p>
+<p>When reporting an issue, include Minecraft, Paper/Purpur, Java and plugin versions, steps to reproduce, relevant configuration and the full console error. Remove server addresses, tokens and private player information.</p>
+<div class="inline-links"><a href="https://github.com/ZynAyush/Carpet-Fake-Players/issues/new/choose" target="_blank" rel="noopener">Open a bug report ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/issues/new?template=feature_request.md" target="_blank" rel="noopener">Request a feature ↗</a></div>
+</section>
+
+<section class="doc-section" id="security">
+<h2>Release verification</h2>
+<p>The source repository includes a GitHub Actions workflow for release verification. For GitHub Releases, it generates SHA-256 checksums for attached JAR assets. The workflow can submit JARs to VirusTotal when the maintainer has configured the <code>VIRUSTOTAL_API_KEY</code> repository secret.</p>
+<div class="note"><strong>Understand the result.</strong> A checksum confirms that a file matches its digest; it does not prove the file is harmless. VirusTotal reports are automated signals, not a guarantee of safety. A scan should only be described as completed when its report exists for the exact file hash.</div>
+<a href="https://github.com/ZynAyush/Carpet-Fake-Players/actions" target="_blank" rel="noopener">View source repository workflows ↗</a>
+</section>
+
+</article>
+</main>
+<aside class="doc-aside"><div class="aside-label">On this page</div>
+<a class="toc-link" href="#overview">What is CFP?</a><a class="toc-link" href="#installation">Installation</a><a class="toc-link" href="#first-steps">First steps</a><a class="toc-link" href="#commands">Commands</a><a class="toc-link" href="#permissions">Permissions</a><a class="toc-link" href="#configuration">Configuration</a><a class="toc-link" href="#compatibility">Compatibility</a><a class="toc-link" href="#build">Build from source</a><a class="toc-link" href="#troubleshooting">Troubleshooting</a><a class="toc-link" href="#security">Release verification</a>
+</aside>
+</div>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="footer-brand" href="../index.html"><img class="brand-mark" src="../assets/cfp-mark.svg" alt="" width="30" height="30">Carpet Fake Players</a><div class="copyright">Documentation for Paper and Purpur</div></div><div class="footer-links"><a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Modrinth</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">Discord</a><a href="../changelog/">Releases</a></div></div></footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search site">
+  <div class="search-head"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search docs, commands, permissions…" autocomplete="off"><button class="icon-button" type="button" data-search-close aria-label="Close search">×</button></div>
+  <div class="search-results" id="search-results">
+    <a class="search-result" href="docs/#installation"><span>Installation</span><small>Getting started</small></a>
+    <a class="search-result" href="docs/#commands"><span>Commands</span><small>Reference</small></a>
+    <a class="search-result" href="docs/#permissions"><span>Permissions</span><small>Access control</small></a>
+    <a class="search-result" href="docs/#configuration"><span>Configuration</span><small>config.yml</small></a>
+    <a class="search-result" href="docs/#compatibility"><span>Compatibility</span><small>Minecraft and server versions</small></a>
+    <a class="search-result" href="docs/#troubleshooting"><span>Troubleshooting</span><small>Common setup issues</small></a>
+  </div>
+  <div class="dialog-foot"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div>
+</dialog>
+<dialog class="settings-dialog" id="settings-dialog" aria-label="Appearance and layout settings">
+  <div class="settings-content">
+    <h2>Appearance</h2><p>Adjust the reading layout to suit your screen.</p>
+    <div class="control-row"><label for="layout-mode">Page layout</label><select id="layout-mode"><option value="centered">Centered</option><option value="wide">Wide</option><option value="full">Expanded</option></select></div>
+    <div class="control-row"><label for="page-width">Page layout max width</label><output id="page-width-value">1240px</output><input id="page-width" type="range" min="980" max="1600" step="20" value="1240"></div>
+    <div class="control-row"><label for="content-width">Article content width</label><output id="content-width-value">820px</output><input id="content-width" type="range" min="620" max="1120" step="20" value="820"></div>
+    <div class="control-row"><label for="spotlight-toggle">Reading spotlight</label><label class="switch"><input type="checkbox" id="spotlight-toggle"> Highlight hovered text block</label></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:17px"><button class="button small" type="button" data-settings-close>Close</button></div>
+  </div>
+</dialog>
+<button class="backtop" type="button" data-backtop aria-label="Back to top">↑</button><script src="../assets/site.js" defer></script>
+</body></html>
