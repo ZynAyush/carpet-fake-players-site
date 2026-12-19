@@ -212,28 +212,22 @@
   }));
 })();
 
-// Shared Bot_ZynAyush skin render in the mobile menu and wiki sidebar.
+// Full-body Bot_ZynAyush model in the mobile navigation panel.
 (() => {
   const canvases = document.querySelectorAll(".cfp-skin-viewer");
-  if (!canvases.length || !window.skinview3d) return;
-  canvases.forEach(canvas => {
-    if (canvas.dataset.initialized) return;
-    canvas.dataset.initialized = "true";
-    try {
-      const viewer = new skinview3d.SkinViewer({
-        canvas,
-        width: 150,
-        height: 178,
-        skin: "/carpet-fake-players-site/assets/zynayush-skin.png?v=8"
-      });
-      viewer.controls.enableRotate = false;
-      viewer.controls.enableZoom = false;
-      viewer.playerObject.rotation.y = -0.32;
-      viewer.camera.position.set(28, 18, 42);
-      viewer.camera.lookAt(0, 14, 0);
-      viewer.render();
-    } catch (error) {
-      canvas.closest(".cfp-skin-render")?.classList.add("skin-render-fallback");
-    }
-  });
+  if (!canvases.length) return;
+  const render = () => {
+    if (!window.skinview3d) return;
+    canvases.forEach(canvas => {
+      if (canvas.dataset.initialized) return;
+      canvas.dataset.initialized = "true";
+      try {
+        const viewer = new skinview3d.SkinViewer({canvas,width:220,height:300,skin:"/carpet-fake-players-site/assets/zynayush-skin.png?v=10"});
+        viewer.controls.enableRotate = false; viewer.controls.enableZoom = false;
+        viewer.playerObject.rotation.y = 0;
+        viewer.camera.position.set(0,17,43); viewer.camera.lookAt(0,16,0); viewer.render();
+      } catch (error) { canvas.closest(".cfp-skin-render")?.classList.add("skin-render-fallback"); }
+    });
+  };
+  if (window.skinview3d) render(); else window.addEventListener("load",render,{once:true});
 })();
