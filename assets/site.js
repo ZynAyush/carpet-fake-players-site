@@ -178,33 +178,62 @@
     if(path&&location.pathname===path)a.classList.add("active");
   });
 
-  // One-time, staggered entrances: transform only, never animate layout dimensions.
+  // Copy the displayed command examples without leaving the homepage.
+  document.querySelectorAll("[data-copy-command]").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const command=button.getAttribute("data-copy-command")||"";
+      const feedback=button.closest(".terminal")?.querySelector(".terminal-feedback");
+      try{
+        if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(command);}
+        else{
+          const field=document.createElement("textarea");field.value=command;field.setAttribute("readonly","");
+          field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+          const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable");
+        }
+        if(feedback)feedback.textContent="COPIED";
+        button.textContent="Copied";
+        window.setTimeout(()=>{button.textContent="Copy";if(feedback)feedback.textContent="READY";},1400);
+      }catch(_){if(feedback)feedback.textContent="SELECT COMMAND TO COPY";button.classList.remove("cfp-shake");void button.offsetWidth;button.classList.add("cfp-shake");}
+    });
+  });
+
+  // Subtle directional reveal: transforms only, never layout-position animation.
   const motionTargets=[...document.querySelectorAll(".VPFeature,.doc-guide-grid>a,.VPDoc .custom-block")];
-  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!reduceMotion&&"IntersectionObserver"in window){
-    motionTargets.forEach((el,i)=>{el.classList.add("motion-reveal");el.style.setProperty("--reveal-delay",`${Math.min(i%4,3)*55}ms`);});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){
+    motionTargets.forEach((el,i)=>{el.classList.add("motion-reveal");el.dataset.motionDirection=i%2?"right":"up";});
     const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}
-    }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
+    }),{threshold:.08,rootMargin:"0px 0px -32px 0px"});
     motionTargets.forEach(el=>revealObserver.observe(el));
-  }else{motionTargets.forEach(el=>el.classList.add("is-visible"));}
-
-  // Desktop-only pointer tilt: no touch hover, no scroll listeners, no layout shifts.
-  const canTilt=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-  if(canTilt){
-    document.querySelectorAll(".VPFeature,.doc-guide-grid>a").forEach(card=>{
-      let frame=0;
-      card.addEventListener("pointermove",e=>{
-        if(e.pointerType!=="mouse")return;
-        const r=card.getBoundingClientRect();
-        const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;
-        cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{card.style.setProperty("--tilt-x",`${(-y*2.2).toFixed(2)}deg`);card.style.setProperty("--tilt-y",`${(x*2.8).toFixed(2)}deg`);});
-      },{passive:true});
-      card.addEventListener("pointerleave",()=>{cancelAnimationFrame(frame);card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg");},{passive:true});
-    });
   }
   // Shared error feedback for controls that report a failed action.
   document.querySelectorAll("[data-error-state]").forEach(el=>el.addEventListener("cfp:error",()=>{
     el.classList.remove("cfp-shake");void el.offsetWidth;el.classList.add("cfp-shake");
   }));
+})();
+
+// Shared Bot_ZynAyush skin render in the mobile menu and wiki sidebar.
+(() => {
+  const canvases = document.querySelectorAll(".cfp-skin-viewer");
+  if (!canvases.length || !window.skinview3d) return;
+  canvases.forEach(canvas => {
+    if (canvas.dataset.initialized) return;
+    canvas.dataset.initialized = "true";
+    try {
+      const viewer = new skinview3d.SkinViewer({
+        canvas,
+        width: 150,
+        height: 178,
+        skin: "/carpet-fake-players-site/assets/zynayush-skin.png?v=8"
+      });
+      viewer.controls.enableRotate = false;
+      viewer.controls.enableZoom = false;
+      viewer.playerObject.rotation.y = -0.32;
+      viewer.camera.position.set(28, 18, 42);
+      viewer.camera.lookAt(0, 14, 0);
+      viewer.render();
+    } catch (error) {
+      canvas.closest(".cfp-skin-render")?.classList.add("skin-render-fallback");
+    }
+  });
 })();

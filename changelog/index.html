@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b1b1f"><meta name="description" content="Carpet Fake Players releases and downloadable version-specific builds.">
 <link rel="icon" type="image/svg+xml" href="/carpet-fake-players-site/assets/cfp-mark.svg"><script>try{const t=localStorage.getItem("cfp-theme");if(["dark","light","oled"].includes(t)){document.documentElement.className=t;document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t==="light"?"light":"dark";}}catch(e){}</script>
-<link rel="stylesheet" href="/carpet-fake-players-site/assets/site.css?v=7">
+<link rel="stylesheet" href="/carpet-fake-players-site/assets/site.css?v=8">
 <title>Changelog — Carpet Fake Players Wiki</title></head>
 <body>
 <a class="skip-link" href="#VPContent">Skip to content</a>
@@ -13,7 +13,7 @@
    <div class="container">
     <div class="title VPNavBarTitle">
      <a class="title" href="/carpet-fake-players-site/" aria-label="Carpet Fake Players home">
-      <img class="logo skin-head-logo" src="/carpet-fake-players-site/assets/zynayush-head.png" alt="ZynAyush Minecraft skin head" width="32" height="32">
+      <img class="logo skin-head-logo" src="/carpet-fake-players-site/assets/zynayush-head.png?v=8" alt="ZynAyush Minecraft skin head" width="32" height="32">
       <span>Carpet Fake Players</span>
      </a>
     </div>
@@ -66,7 +66,10 @@
  </div>
 </header>
 <nav class="VPNavScreen" data-mobile-nav aria-label="Mobile navigation">
- <div class="mobile-section mobile-appearance"><div class="mobile-label">Appearance</div><button type="button" data-theme-toggle aria-label="Cycle appearance: Dark, Light, OLED" title="Cycle appearance: Dark, Light, OLED"><span data-theme-label>Appearance</span><span class="mobile-theme-value">Dark / Light / OLED</span></button></div>
+ <div class="cfp-skin-panel" aria-label="Carpet Fake Players character preview">
+ <div class="cfp-skin-render"><canvas class="cfp-skin-viewer" width="150" height="178" role="img" aria-label="Bot_ZynAyush Minecraft character"></canvas></div>
+ <div class="cfp-skin-identity"><img src="/carpet-fake-players-site/assets/zynayush-head.png?v=8" width="38" height="38" alt="ZynAyush skin head"><div><strong>Bot_ZynAyush</strong><small>CARPET FAKE PLAYERS</small></div></div>
+</div>
  <div class="mobile-section"><div class="mobile-label">Navigation</div>
   <a href="/carpet-fake-players-site/">Home <span>↗</span></a>
   <a href="/carpet-fake-players-site/docs/">Wiki <span>↗</span></a>
@@ -93,6 +96,10 @@
 <div class="VPSidebarBackdrop" data-sidebar-backdrop></div>
  <aside class="VPSidebar" aria-label="Wiki navigation">
   <div class="curtain"></div>
+  <div class="cfp-skin-panel cfp-skin-sidebar-panel" aria-label="Carpet Fake Players character preview">
+ <div class="cfp-skin-render"><canvas class="cfp-skin-viewer" width="150" height="178" role="img" aria-label="Bot_ZynAyush Minecraft character"></canvas></div>
+ <div class="cfp-skin-identity"><img src="/carpet-fake-players-site/assets/zynayush-head.png?v=8" width="38" height="38" alt="ZynAyush skin head"><div><strong>Bot_ZynAyush</strong><small>CARPET FAKE PLAYERS</small></div></div>
+</div>
   <nav class="nav">
    <div class="group"><div class="group-label">Getting started</div><div class="group-items"><a class="link " href="/carpet-fake-players-site/docs/" data-path="/carpet-fake-players-site/docs/"><span class="side-icon">⌂</span><span>Overview</span></a><a class="link " href="/carpet-fake-players-site/docs/getting-started/" data-path="/carpet-fake-players-site/docs/getting-started/"><span class="side-icon">01</span><span>Installation</span></a><a class="link " href="/carpet-fake-players-site/docs/getting-started/#first-steps" data-path="/carpet-fake-players-site/docs/getting-started/"><span class="side-icon">02</span><span>First steps</span></a></div></div><div class="group"><div class="group-label">Reference</div><div class="group-items"><a class="link " href="/carpet-fake-players-site/docs/commands/" data-path="/carpet-fake-players-site/docs/commands/"><span class="side-icon">/</span><span>Commands</span></a><a class="link " href="/carpet-fake-players-site/docs/permissions/" data-path="/carpet-fake-players-site/docs/permissions/"><span class="side-icon">⌘</span><span>Permissions</span></a><a class="link " href="/carpet-fake-players-site/docs/configuration/" data-path="/carpet-fake-players-site/docs/configuration/"><span class="side-icon">⚙</span><span>Configuration</span></a><a class="link " href="/carpet-fake-players-site/docs/compatibility/" data-path="/carpet-fake-players-site/docs/compatibility/"><span class="side-icon">◇</span><span>Compatibility</span></a></div></div><div class="group"><div class="group-label">More</div><div class="group-items"><a class="link " href="/carpet-fake-players-site/docs/building/" data-path="/carpet-fake-players-site/docs/building/"><span class="side-icon">⌁</span><span>Build from source</span></a><a class="link " href="/carpet-fake-players-site/docs/troubleshooting/" data-path="/carpet-fake-players-site/docs/troubleshooting/"><span class="side-icon">?</span><span>Troubleshooting</span></a><a class="link " href="/carpet-fake-players-site/docs/troubleshooting/#release-verification" data-path="/carpet-fake-players-site/docs/troubleshooting/"><span class="side-icon">◈</span><span>Release verification</span></a><a class="link active" href="/carpet-fake-players-site/changelog/" data-path="/carpet-fake-players-site/changelog/"><span class="side-icon">▣</span><span>Changelog</span></a></div></div>
    <div class="group"><div class="group-label">Project links</div><div class="group-items">
@@ -147,5 +154,6 @@
  </div>
 </main>
 <footer class="VPFooter"><div class="container"><span>Carpet Fake Players · Paper &amp; Purpur</span><nav class="footer-links"><a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Modrinth</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">Discord</a><a href="/carpet-fake-players-site/changelog/">Changelog</a></nav></div></footer>
-<script src="/carpet-fake-players-site/assets/site.js?v=7" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js" defer></script>
+<script src="/carpet-fake-players-site/assets/site.js?v=8" defer></script>
 </body></html>
