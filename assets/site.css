@@ -664,13 +664,16 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 @media(max-width:640px){.VPNavScreen{top:64px!important;padding:15px 16px 30px!important;}.VPNavScreen .mobile-section>a{min-height:50px!important;padding:11px 12px!important;}.VPNavScreen .mobile-nav-link-text{font-size:15px!important;}.bot-name-tag{font-size:11px!important;}}
 
 
-/* Light mode: give the complete CFP skin/command showcase a deep teal surface. */
-html[data-theme="light"] .CFPHeroVisual,html.light .CFPHeroVisual{background:#17343d!important;border-color:#315963!important;color:#f5fbfc!important;}
-html[data-theme="light"] .CFPHeroVisual .bot-preview{border-color:rgba(224,245,247,.22)!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-head,html.light .CFPHeroVisual .terminal-head{color:#c1d8dc!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-hint,html.light .CFPHeroVisual .terminal-hint{color:#d1e2e5!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-platform,html.light .CFPHeroVisual .terminal-platform{color:#e3f1f3!important;border-color:#55737b!important;background:rgba(255,255,255,.06)!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-command,html.light .CFPHeroVisual .terminal-command{background:#f7fafb!important;border-color:#d2e0e3!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-command code,html.light .CFPHeroVisual .terminal-command code{color:#1b3036!important;}
-html[data-theme="light"] .CFPHeroVisual .terminal-foot,html.light .CFPHeroVisual .terminal-foot{color:#c1d8dc!important;}
-html[data-theme="light"] .CFPHeroVisual .bot-name-tag,html.light .CFPHeroVisual .bot-name-tag{display:inline-block!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-family:ui-monospace,Consolas,monospace!important;font-weight:800!important;text-shadow:1px 1px 0 #07191e,-1px -1px 0 #07191e,1px -1px 0 #07191e,-1px 1px 0 #07191e,0 2px 5px rgba(0,0,0,.8)!important;box-shadow:none!important;}
+/* Optional snowfall overlay and independent navigation toggle. */
+.cfp-snowfall{position:fixed;inset:0;z-index:9998;display:block;pointer-events:none!important;max-width:none!important;opacity:.82;}
+.VPNavBarAppearance{display:flex;align-items:center;gap:9px;}
+.VPSnowToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-2);font:600 12px/1 var(--vp-font-family);cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
+.VPSnowToggle .snowflake{font-size:16px;line-height:1;}
+.VPSnowToggle[aria-pressed="true"]{border-color:#78a9c8;background:color-mix(in srgb,#75b9e8 17%,var(--vp-c-bg));color:var(--vp-c-text-1);}
+.mobile-snow-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font:600 13px var(--vp-font-family);cursor:pointer;}
+.mobile-snow-toggle[aria-pressed="true"]{border-color:#78a9c8;background:color-mix(in srgb,#75b9e8 17%,var(--vp-c-bg));}
+.mobile-snow-toggle .snow-state{font-size:12px;color:var(--vp-c-text-2);}
+.VPSnowToggle:disabled,.mobile-snow-toggle:disabled{opacity:.55;cursor:not-allowed;}
+@media(max-width:959px){.VPNavBarAppearance .VPSnowToggle{display:none;}}
+@media(min-width:960px){.mobile-snow-section{display:none!important;}}
+@media(prefers-reduced-motion:reduce){.cfp-snowfall{display:none!important;}}
