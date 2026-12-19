@@ -3,26 +3,27 @@
   const BASE="/carpet-fake-players-site/";
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
-  const themeNames={dark:"Dark",light:"Light",oled:"OLED"};
-  const nextTheme={dark:"light",light:"oled",oled:"dark"};
-  const themeIcons={dark:"◐",light:"☀",oled:"◉"};
+  const themeOrder=["dark","light","oled"];
   const setTheme=mode=>{
-    const next=Object.hasOwn(themeNames,mode)?mode:"dark";
+    const next=themeOrder.includes(mode)?mode:"dark";
+    root.classList.add("theme-switching");
     root.classList.toggle("light",next==="light");
     root.classList.toggle("dark",next==="dark");
     root.classList.toggle("oled",next==="oled");
     root.dataset.theme=next;
+    root.style.colorScheme=next==="light"?"light":"dark";
+    const themeMeta=document.querySelector('meta[name="theme-color"]');
+    if(themeMeta)themeMeta.content=next==="light"?"#ffffff":next==="oled"?"#000000":"#1b1b1f";
     write("cfp-theme",next);
+    const nextMode=themeOrder[(themeOrder.indexOf(next)+1)%themeOrder.length];
+    const labels={dark:"Dark",light:"Light",oled:"OLED"};
     document.querySelectorAll("[data-theme-toggle]").forEach(b=>{
-      const following=nextTheme[next];
-      b.title=`Switch to ${themeNames[following]} mode`;
-      b.setAttribute("aria-label",`Current appearance: ${themeNames[next]}. ${b.title}`);
-      b.setAttribute("aria-pressed",String(next!=="dark"));
-      const icon=b.querySelector("[data-theme-icon]");
-      if(icon)icon.textContent=themeIcons[next];
-      const label=b.querySelector(".theme-mode-label");
-      if(label)label.textContent=`Appearance: ${themeNames[next]}`;
+      b.title=`Appearance: ${labels[next]}. Switch to ${labels[nextMode]}.`;
+      b.setAttribute("aria-label",b.title);
+      b.setAttribute("aria-pressed","true");
+      const text=b.querySelector("[data-theme-label]");if(text)text.textContent=labels[next];
     });
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("theme-switching")));
   };
   setTheme(read("cfp-theme","dark"));
 
@@ -84,7 +85,10 @@
   });
   document.addEventListener("click",e=>{if(!e.target.closest(".VPNavFlyout"))closeFlyouts()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeFlyouts();closeSearch();closeMobileNav();closeSidebar()}});
-  document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>setTheme(nextTheme[root.dataset.theme||"dark"])));
+  document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>{
+    const current=themeOrder.indexOf(root.dataset.theme||"dark");
+    setTheme(themeOrder[(current+1)%themeOrder.length]);
+  }));
 
   const mobileNav=document.querySelector("[data-mobile-nav]");
   const hamburger=document.querySelector("[data-mobile-nav-toggle]");
@@ -232,7 +236,21 @@
         if(feedback)feedback.textContent="COPIED";
         button.textContent="Copied";
         window.setTimeout(()=>{button.textContent="Copy";if(feedback)feedback.textContent="READY";},1400);
-      }catch(_){if(feedback)feedback.textContent="SELECT COMMAND TO COPY";}
+      }catch(_){if(feedback)feedback.textContent="SELECT COMMAND TO COPY";button.classList.remove("cfp-shake");void button.offsetWidth;button.classList.add("cfp-shake");}
     });
   });
+
+  // Subtle directional reveal: transforms only, never layout-position animation.
+  const motionTargets=[...document.querySelectorAll(".VPFeature,.doc-guide-grid>a,.VPDoc .custom-block,.CFPHeroVisual,.VPHero .main")];
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){
+    motionTargets.forEach((el,i)=>{el.classList.add("motion-reveal");el.dataset.motionDirection=i%2?"right":"up";});
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}
+    }),{threshold:.08,rootMargin:"0px 0px -32px 0px"});
+    motionTargets.forEach(el=>revealObserver.observe(el));
+  }
+  // Shared error feedback for controls that report a failed action.
+  document.querySelectorAll("[data-error-state]").forEach(el=>el.addEventListener("cfp:error",()=>{
+    el.classList.remove("cfp-shake");void el.offsetWidth;el.classList.add("cfp-shake");
+  }));
 })();
