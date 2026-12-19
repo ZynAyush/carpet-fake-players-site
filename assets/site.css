@@ -229,3 +229,10 @@ pre{margin:0;padding:17px;white-space:pre;overflow:auto;color:#d7dce5;font:12px/
  .release-item{grid-template-columns:1fr;gap:7px}.footer-grid{display:grid}.footer-links{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Small-screen header density: keep search, theme and layout controls reachable. */
+@media(max-width:560px){
+  .header-actions>.button.primary{display:none}
+  .header-actions{gap:5px}
+  .icon-button{flex:0 0 35px}
+}
