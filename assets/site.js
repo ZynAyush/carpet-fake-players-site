@@ -27,9 +27,10 @@
       const viewer=new window.skinview3d.SkinViewer({
         canvas,
         width:128,
-        height:150,
+        height:220,
         skin:BASE+"assets/zynayush-skin.png",
-        zoom:0.82
+        model:"default",
+        zoom:0.86
       });
       viewer.autoRotate=false;
       viewer.animation=null;
@@ -205,5 +206,24 @@
   document.querySelectorAll("[data-nav-route]").forEach(a=>{
     const path=a.getAttribute("href");
     if(path&&location.pathname===path)a.classList.add("active");
+  });
+
+  // Copy the displayed command examples without leaving the homepage.
+  document.querySelectorAll("[data-copy-command]").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const command=button.getAttribute("data-copy-command")||"";
+      const feedback=button.closest(".terminal")?.querySelector(".terminal-feedback");
+      try{
+        if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(command);}
+        else{
+          const field=document.createElement("textarea");field.value=command;field.setAttribute("readonly","");
+          field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+          const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable");
+        }
+        if(feedback)feedback.textContent="COPIED";
+        button.textContent="Copied";
+        window.setTimeout(()=>{button.textContent="Copy";if(feedback)feedback.textContent="READY";},1400);
+      }catch(_){if(feedback)feedback.textContent="SELECT COMMAND TO COPY";}
+    });
   });
 })();
