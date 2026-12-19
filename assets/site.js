@@ -88,6 +88,8 @@
   }));
 
   const mobileNav=document.querySelector("[data-mobile-nav]");
+  // Keep the Minecraft skin showcase on the page itself, not inside the mobile sidebar.
+  mobileNav?.querySelector(".cfp-skin-panel")?.remove();
   const hamburger=document.querySelector("[data-mobile-nav-toggle]");
   const closeMobileNav=()=>{
     mobileNav?.classList.remove("open");
