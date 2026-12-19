@@ -3,16 +3,25 @@
   const BASE="/carpet-fake-players-site/";
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+  const themeNames={dark:"Dark",light:"Light",oled:"OLED"};
+  const nextTheme={dark:"light",light:"oled",oled:"dark"};
+  const themeIcons={dark:"◐",light:"☀",oled:"◉"};
   const setTheme=mode=>{
-    const next=mode==="light"?"light":"dark";
+    const next=Object.hasOwn(themeNames,mode)?mode:"dark";
     root.classList.toggle("light",next==="light");
     root.classList.toggle("dark",next==="dark");
+    root.classList.toggle("oled",next==="oled");
     root.dataset.theme=next;
     write("cfp-theme",next);
     document.querySelectorAll("[data-theme-toggle]").forEach(b=>{
-      b.setAttribute("aria-checked",String(next==="dark"));
-      b.title=next==="dark"?"Switch to light theme":"Switch to dark theme";
-      b.setAttribute("aria-label",b.title);
+      const following=nextTheme[next];
+      b.title=`Switch to ${themeNames[following]} mode`;
+      b.setAttribute("aria-label",`Current appearance: ${themeNames[next]}. ${b.title}`);
+      b.setAttribute("aria-pressed",String(next!=="dark"));
+      const icon=b.querySelector("[data-theme-icon]");
+      if(icon)icon.textContent=themeIcons[next];
+      const label=b.querySelector(".theme-mode-label");
+      if(label)label.textContent=`Appearance: ${themeNames[next]}`;
     });
   };
   setTheme(read("cfp-theme","dark"));
@@ -75,7 +84,7 @@
   });
   document.addEventListener("click",e=>{if(!e.target.closest(".VPNavFlyout"))closeFlyouts()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeFlyouts();closeSearch();closeMobileNav();closeSidebar()}});
-  document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>setTheme(root.classList.contains("dark")?"light":"dark")));
+  document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>setTheme(nextTheme[root.dataset.theme||"dark"])));
 
   const mobileNav=document.querySelector("[data-mobile-nav]");
   const hamburger=document.querySelector("[data-mobile-nav-toggle]");

@@ -425,3 +425,26 @@ html.light .VPButton.brand:hover{background:var(--vp-c-brand-2);color:#fff;}
   .CFPHeroVisual .terminal-foot{font-size:9px;}
   .VPHero .main{margin-top:22px;}
 }
+
+
+/* Documentation overview: explicit cards prevent inline text collisions. */
+.doc-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 28px;align-items:stretch;}
+.doc-guide-grid>a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:145px;padding:17px 18px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-elv);color:var(--vp-c-text-1);text-decoration:none;transition:border-color .16s,background .16s,transform .16s;}
+.doc-guide-grid>a:hover{border-color:var(--vp-c-brand-1);background:var(--vp-c-bg-soft);transform:translateY(-1px);}
+.doc-guide-grid .guide-label{display:block;color:var(--vp-c-text-3);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;}
+.doc-guide-grid strong{display:block;color:var(--vp-c-text-1);font-size:15px;font-weight:650;line-height:1.35;}
+.doc-guide-grid small{display:block;color:var(--vp-c-text-2);font-size:12px;line-height:1.6;}
+html.oled{color-scheme:dark;--vp-c-bg:#000000;--vp-c-bg-alt:#050505;--vp-c-bg-elv:#080808;--vp-c-bg-soft:#0c0c0c;--vp-c-text-1:#f5f5f5;--vp-c-text-2:#c3c3c3;--vp-c-text-3:#929292;--vp-c-divider:#242424;--vp-c-divider-light:#303030;--vp-c-brand-1:#8db7ff;--vp-c-brand-2:#a8c8ff;--vp-c-brand-3:#c2d7ff;--vp-c-green:#83d7aa;--vp-c-yellow:#e6c477;--vp-c-red:#ff9696;--vp-shadow:0 14px 35px rgba(0,0,0,.7);}
+html.oled body,html.oled .VPNavBar,html.oled .VPNavScreen,html.oled .VPSidebar,html.oled .VPDoc,html.oled .VPFooter{background:#000;color:var(--vp-c-text-1);}
+html.oled .VPNavBar,html.oled .VPSidebar,html.oled .VPDocSection,html.oled .VPDocFooter{border-color:#242424;}
+html.oled .VPFeature,html.oled .doc-guide-grid>a,html.oled .VPDoc .custom-block,html.oled .VPDocNav a{background:#080808;border-color:#292929;}
+html.oled .CFPHeroVisual{background:linear-gradient(145deg,#080808,#000);border-color:#292929;}
+html.oled .CFPHeroVisual .terminal-command{background:#050505;border-color:#303030;}
+html.oled .CFPHeroVisual .terminal-command code{color:#f0f0f0;}
+html.oled .CFPHeroVisual .terminal-command button{background:#101010;color:#a9c9ff;border-color:#383838;}
+html.oled .VPDoc .VPDocSection pre{background:#050505;border-color:#303030;}
+html.oled .VPDoc .VPDocSection code:not(pre code){background:#101010;color:#a9c9ff;}
+html.oled .VPButton.brand{background:#8db7ff;border-color:#8db7ff;color:#07111f;}
+html.oled .VPButton.brand:hover{background:#a8c8ff;color:#07111f;}
+html.oled .VPSwitchAppearance .check{transform:translateX(19px);background:#f2f2f2;color:#111;}
+@media(max-width:640px){.doc-guide-grid{grid-template-columns:minmax(0,1fr);gap:11px;margin:22px 0 25px;}.doc-guide-grid>a{min-height:0;padding:16px 17px;gap:7px;}.doc-guide-grid strong{font-size:15px;}.doc-guide-grid small{font-size:12px;}}
