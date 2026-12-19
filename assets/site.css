@@ -430,12 +430,12 @@ html.light .VPButton.brand:hover{background:var(--vp-c-brand-2);color:#fff;}
 /* OLED appearance: true-black surfaces and controlled high-contrast accents. */
 html.oled{
  color-scheme:dark;
- --vp-c-bg:#000000;--vp-c-bg-alt:#050608;--vp-c-bg-elv:#090b10;--vp-c-bg-soft:#0b0e14;
- --vp-c-text-1:#f2f5fb;--vp-c-text-2:#c0c8d6;--vp-c-text-3:#8792a5;
- --vp-c-divider:#202632;--vp-c-divider-light:#171d27;
- --vp-c-brand-1:#8ab7ff;--vp-c-brand-2:#b1d0ff;--vp-c-brand-3:#d1e2ff;
- --vp-c-green:#8be0b4;--vp-c-yellow:#f0cf86;--vp-c-red:#ff929c;
- --vp-shadow:0 16px 40px rgba(0,0,0,.7);
+ --vp-c-bg:#000000;--vp-c-bg-alt:#000000;--vp-c-bg-elv:#000000;--vp-c-bg-soft:#050505;
+ --vp-c-text-1:#ffffff;--vp-c-text-2:#d0d0d0;--vp-c-text-3:#a3a3a3;
+ --vp-c-divider:#242424;--vp-c-divider-light:#171717;
+ --vp-c-brand-1:#ffffff;--vp-c-brand-2:#e0e0e0;--vp-c-brand-3:#bdbdbd;
+ --vp-c-green:#b8e0c4;--vp-c-yellow:#f0d58a;--vp-c-red:#ff9a9a;
+ --vp-shadow:0 16px 40px rgba(0,0,0,.9);
 }
 html.oled body,html.oled .VPNavBar,html.oled .VPNavScreen,html.oled .VPSidebar,html.oled .VPDoc,html.oled .VPFooter{background-color:#000;color:var(--vp-c-text-1);}
 html.oled .VPNavBar,html.oled .VPSidebar,html.oled .VPDocFooter,html.oled .VPFooter{border-color:var(--vp-c-divider);}
@@ -699,3 +699,15 @@ html.light .VPFeature,html[data-theme="light"] .VPFeature,html.light .VPCard,htm
 html.light .VPNavBar .title,html[data-theme="light"] .VPNavBar .title,html.light .VPNavBarMenuLink,html[data-theme="light"] .VPNavBarMenuLink,html.light .VPNavScreen a,html[data-theme="light"] .VPNavScreen a,html.light .VPDoc h1,html[data-theme="light"] .VPDoc h1,html.light .VPDoc h2,html[data-theme="light"] .VPDoc h2,html.light .VPDoc h3,html[data-theme="light"] .VPDoc h3{color:#333!important;}
 html.light .VPDoc .lead,html[data-theme="light"] .VPDoc .lead,html.light .VPDoc .VPDocSection p,html[data-theme="light"] .VPDoc .VPDocSection p,html.light .VPDoc .VPDocSection li,html[data-theme="light"] .VPDoc .VPDocSection li{color:#555d58!important;}
 html.light a,html[data-theme="light"] a{color:#4d9862;}
+
+
+/* DeepDark-inspired OLED: true black surfaces, crisp contrast, no gray page glow. */
+html.oled body,html.oled .VPNav,html.oled .VPNavBar,html.oled .VPNavScreen,html.oled .VPSidebar,html.oled .VPContent,html.oled .VPHome,html.oled .VPDoc,html.oled .VPFooter{background:#000!important;color:#fff!important;}
+html.oled .VPNavBar,html.oled .VPSidebar,html.oled .VPDocFooter,html.oled .VPFooter{border-color:#242424!important;}
+html.oled .VPFeature,html.oled .VPCard,html.oled .doc-guide-grid>a,html.oled .VPDoc .custom-block,html.oled .CFPHeroVisual,html.oled .VPDoc pre,html.oled .VPDoc blockquote{background:#050505!important;border-color:#242424!important;color:#f5f5f5!important;box-shadow:none!important;}
+html.oled .VPDoc code,html.oled .VPDoc pre code{background:#080808!important;color:#fff!important;}
+html.oled .VPNavBar .title,html.oled .VPNavBarMenuLink,html.oled .VPNavScreen a,html.oled .VPSidebar a,html.oled .VPDoc h1,html.oled .VPDoc h2,html.oled .VPDoc h3{color:#fff!important;}
+html.oled .VPDoc p,html.oled .VPDoc li,html.oled .VPDoc td{color:#d0d0d0!important;}
+html.oled .VPNavBarSearch .DocSearch,html.oled .VPNavFlyout .VPMenu,html.oled .VPNavFlyout .VPMenuLink>a{background:#050505!important;border-color:#242424!important;color:#fff!important;}
+html.oled .VPButton{filter:contrast(1.08);}
+html.oled .xm-layer{background:transparent!important;}
