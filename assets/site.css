@@ -236,3 +236,16 @@ pre{margin:0;padding:17px;white-space:pre;overflow:auto;color:#d7dce5;font:12px/
   .header-actions{gap:5px}
   .icon-button{flex:0 0 35px}
 }
+
+
+/* Layout mode switch: centered reading canvas, wider canvas, or expanded page. */
+:root[data-layout="wide"]{--page-max:1480px}
+:root[data-layout="full"]{--page-max:100vw}
+:root[data-layout="wide"] .container,
+:root[data-layout="wide"] .doc-layout{max-width:1480px}
+:root[data-layout="full"] .container,
+:root[data-layout="full"] .doc-layout{
+  width:calc(100% - 32px);
+  max-width:none;
+}
+:root[data-layout="full"] .topbar-inner{width:calc(100% - 32px);max-width:none}
