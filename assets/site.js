@@ -60,11 +60,11 @@
     xmasDecorations.refresh();
   });
   document.addEventListener('pointerout',e=>{
-    if(e.pointerType!=='mouse'||!snowIsOn())return;
+    if(e.pointerType!=='mouse')return;
     const el=e.target.closest('[data-xmas-cap]')||e.target.closest(xmasCapTargets);
     if(!el||el.contains(e.relatedTarget))return;
     el.setAttribute('data-xmas-cap','');
-    xmasDecorations.refresh();
+    if(snowIsOn())xmasDecorations.refresh();
   });
 
   const closeFlyouts=except=>{
