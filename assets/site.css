@@ -666,14 +666,6 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 
 
 
-/* Real surface snow: quiet powder collects on UI edges; mouse hover brushes it away. */
-.cfp-snowable{position:relative!important;}
-.cfp-snow-cap{position:absolute;z-index:8;pointer-events:none;top:0;left:0;width:100%;height:7px;box-sizing:border-box;display:block;background:linear-gradient(180deg,#fff 0%,#edf7ff 65%,rgba(220,239,251,.92) 100%);clip-path:polygon(0 45%,7% 24%,13% 35%,19% 5%,27% 24%,34% 14%,42% 38%,50% 10%,58% 28%,66% 8%,74% 30%,82% 12%,90% 34%,96% 18%,100% 42%,98% 82%,3% 100%);filter:drop-shadow(0 1px 1px rgba(95,133,158,.32));opacity:.94;box-sizing:border-box;transition:opacity .18s ease,transform .2s ease;}
-.cfp-snow-cap:after{content:"";position:absolute;right:9%;top:1px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:-13px 3px 0 0 #f7fcff,-28px 1px 0 -0.5px #fff,-43px 4px 0 0 #edf7ff;}
-.cfp-snowable.snow-cleared>.cfp-snow-cap{opacity:0;transform:translateY(-7px) scaleX(.85);}
-.snow-mode .VPSnowToggle[aria-pressed="true"],.snow-mode .mobile-snow-toggle[aria-pressed="true"]{border-color:#a8cfe7;}
-@media(prefers-reduced-motion:reduce){.cfp-snow-cap{transition:none;}}
-
 /* More natural full-body Minecraft preview: preserve the full model and animate gently. */
 .CFPHeroVisual .bot-preview{min-height:330px;overflow:visible;}
 .CFPHeroVisual #cfpSkinCanvas{width:250px;height:330px;max-width:100%;object-fit:contain;}
@@ -689,3 +681,9 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 /* Snow is a painted overlay only: it must never participate in mobile sizing. */
 .cfp-snowable>.cfp-snow-cap{position:absolute!important;inset:0 0 auto 0!important;width:100%!important;height:7px!important;max-width:100%!important;box-sizing:border-box!important;pointer-events:none!important;margin:0!important;padding:0!important;}
 .cfp-snowable{min-width:0;}
+
+/* Upstream xmas-mode decorations remain fixed overlays and never affect page layout. */
+.xm-layer{pointer-events:none!important;contain:strict!important;}
+.xm-snow{pointer-events:none!important;max-width:100vw!important;}
+.xm-cap,.xm-hat{pointer-events:none!important;}
+.VPSnowToggle[aria-pressed="true"],.mobile-snow-toggle[aria-pressed="true"]{border-color:var(--vp-c-brand-1)!important;color:var(--vp-c-text-1)!important;}

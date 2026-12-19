@@ -28,17 +28,44 @@
   };
   setTheme(read("cfp-theme","dark"));
 
-  // Snow collects on UI surfaces. It is independent from the color theme.
-  const snowEnabled=()=>read("cfp-snow","off")==="on";
-  const snowTargets="button,.VPSocialLink,.VPFeature,.VPCard,.VPMenu,.VPNavFlyout,.DocSearch,.VPDocSearch,.VPHomeFeature,.terminal-command,.cfp-skin-panel,.bot-preview,.VPNavBarTitle,.VPNavBarSearch,.VPNavScreen .mobile-section>a";
-  const decorateSnow=scope=>{if(!snowEnabled())return;(scope||document).querySelectorAll(snowTargets).forEach(el=>{if(el.querySelector(":scope > .cfp-snow-cap")||el.closest(".cfp-snow-cap"))return;el.classList.add("cfp-snowable");const cap=document.createElement("span");cap.className="cfp-snow-cap";cap.setAttribute("aria-hidden","true");el.append(cap);});};
-  const updateSnowButtons=enabled=>{root.classList.toggle("snow-mode",enabled);document.querySelectorAll("[data-snow-toggle]").forEach(b=>{b.setAttribute("aria-pressed",String(enabled));b.setAttribute("aria-label",`Snow mode ${enabled?"on":"off"}. Turn ${enabled?"off":"on"}.`);b.title=`Snow mode: ${enabled?"On":"Off"}`;const state=b.querySelector("[data-snow-state]");if(state)state.textContent=enabled?"On":"Off";});if(enabled)decorateSnow(document);else document.querySelectorAll(".cfp-snow-cap").forEach(cap=>cap.remove());};
-  const setSnow=enabled=>{write("cfp-snow",enabled?"on":"off");updateSnowButtons(enabled);};
-  document.querySelectorAll("[data-snow-toggle]").forEach(b=>b.addEventListener("click",()=>setSnow(!snowEnabled())));
-  updateSnowButtons(snowEnabled());
-  document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse"||!snowEnabled())return;const el=e.target.closest(".cfp-snowable");if(el)el.classList.add("snow-cleared");});
-  document.addEventListener("pointerout",e=>{if(e.pointerType!=="mouse"||!snowEnabled())return;const el=e.target.closest(".cfp-snowable");if(el&&!el.contains(e.relatedTarget))el.classList.remove("snow-cleared");});
-  if("MutationObserver" in window)new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1){if(n.matches?.(snowTargets))decorateSnow(n.parentElement||document);else decorateSnow(n);}}).observe(document.documentElement,{childList:true,subtree:true});
+  // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
+  const xmasCapSelector='[data-xmas-cap]';
+  const xmasCapTargets='button:not([data-theme-toggle]),.VPSocialLink,.VPFeature,.VPCard,.VPMenu,.VPNavFlyout,.DocSearch,#VPDocSearch,.VPHomeFeature,.terminal-command,.cfp-skin-panel,.bot-preview,.VPNavBarSearch,.VPNavScreen .mobile-section>a,.VPSidebarItem,.VPVersionOption';
+  document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
+  document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
+  const xmasDecorations=window.XmasMode?window.XmasMode.init({
+    intensity:'medium',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',toggle:false,respectReducedMotion:true
+  }):null;
+  const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
+  const updateSnowButtons=enabled=>{
+    root.classList.toggle('snow-mode',enabled);
+    document.querySelectorAll('[data-snow-toggle]').forEach(b=>{
+      b.setAttribute('aria-pressed',String(enabled));
+      b.setAttribute('aria-label',`Christmas mode ${enabled?'on':'off'}. Turn ${enabled?'off':'on'}.`);
+      b.title=`Christmas mode: ${enabled?'On':'Off'}`;
+      const state=b.querySelector('[data-snow-state]');if(state)state.textContent=enabled?'On':'Off';
+    });
+  };
+  updateSnowButtons(snowIsOn());
+  document.querySelectorAll('[data-snow-toggle]').forEach(b=>b.addEventListener('click',()=>{
+    if(!xmasDecorations)return;
+    xmasDecorations.toggle();
+    updateSnowButtons(snowIsOn());
+  }));
+  // Brush snow caps away from the item under the pointer, then restore on exit.
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse'||!snowIsOn())return;
+    const el=e.target.closest('[data-xmas-cap]');if(!el)return;
+    el.removeAttribute('data-xmas-cap');
+    xmasDecorations.refresh();
+  });
+  document.addEventListener('pointerout',e=>{
+    if(e.pointerType!=='mouse'||!snowIsOn())return;
+    const el=e.target.closest('[data-xmas-cap]')||e.target.closest(xmasCapTargets);
+    if(!el||el.contains(e.relatedTarget))return;
+    el.setAttribute('data-xmas-cap','');
+    xmasDecorations.refresh();
+  });
 
   const closeFlyouts=except=>{
     document.querySelectorAll(".VPNavFlyout.open").forEach(f=>{if(f!==except){f.classList.remove("open");f.querySelector(":scope > button")?.setAttribute("aria-expanded","false")}});
