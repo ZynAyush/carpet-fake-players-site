@@ -30,7 +30,7 @@
 
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
   const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='button:not([data-theme-toggle]),.VPSocialLink,.VPFeature,.VPCard,.VPMenu,.VPNavFlyout,.DocSearch,#VPDocSearch,.VPHomeFeature,.terminal-command,.cfp-skin-panel,.bot-preview,.VPNavBarSearch,.VPNavScreen .mobile-section>a,.VPSidebarItem,.VPVersionOption';
+  const xmasCapTargets='button:not([data-theme-toggle]):not(.VPSidebar *),.VPSocialLink,.VPFeature,.VPCard,.VPMenu,.VPNavFlyout,.DocSearch,#VPDocSearch,.VPHomeFeature,.terminal-command,.cfp-skin-panel,.bot-preview,.VPNavBarSearch,.VPNavScreen .mobile-section>a,.VPVersionOption';
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
