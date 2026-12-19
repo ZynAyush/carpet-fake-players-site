@@ -664,16 +664,24 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 @media(max-width:640px){.VPNavScreen{top:64px!important;padding:15px 16px 30px!important;}.VPNavScreen .mobile-section>a{min-height:50px!important;padding:11px 12px!important;}.VPNavScreen .mobile-nav-link-text{font-size:15px!important;}.bot-name-tag{font-size:11px!important;}}
 
 
-/* Optional snowfall overlay and independent navigation toggle. */
-.cfp-snowfall{position:fixed;inset:0;z-index:9998;display:block;pointer-events:none!important;max-width:none!important;opacity:.82;}
-.VPNavBarAppearance{display:flex;align-items:center;gap:9px;}
-.VPSnowToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-2);font:600 12px/1 var(--vp-font-family);cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
-.VPSnowToggle .snowflake{font-size:16px;line-height:1;}
-.VPSnowToggle[aria-pressed="true"]{border-color:#78a9c8;background:color-mix(in srgb,#75b9e8 17%,var(--vp-c-bg));color:var(--vp-c-text-1);}
-.mobile-snow-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font:600 13px var(--vp-font-family);cursor:pointer;}
-.mobile-snow-toggle[aria-pressed="true"]{border-color:#78a9c8;background:color-mix(in srgb,#75b9e8 17%,var(--vp-c-bg));}
-.mobile-snow-toggle .snow-state{font-size:12px;color:var(--vp-c-text-2);}
-.VPSnowToggle:disabled,.mobile-snow-toggle:disabled{opacity:.55;cursor:not-allowed;}
-@media(max-width:959px){.VPNavBarAppearance .VPSnowToggle{display:none;}}
-@media(min-width:960px){.mobile-snow-section{display:none!important;}}
-@media(prefers-reduced-motion:reduce){.cfp-snowfall{display:none!important;}}
+
+
+/* Real surface snow: quiet powder collects on UI edges; mouse hover brushes it away. */
+.cfp-snowable{position:relative!important;overflow:visible!important;isolation:isolate;}
+.cfp-snow-cap{position:absolute;z-index:8;pointer-events:none;top:-4px;left:5px;width:calc(100% - 10px);height:8px;display:block;background:linear-gradient(180deg,#fff 0%,#edf7ff 65%,rgba(220,239,251,.92) 100%);clip-path:polygon(0 45%,7% 24%,13% 35%,19% 5%,27% 24%,34% 14%,42% 38%,50% 10%,58% 28%,66% 8%,74% 30%,82% 12%,90% 34%,96% 18%,100% 42%,98% 82%,3% 100%);filter:drop-shadow(0 1px 1px rgba(95,133,158,.32));opacity:.94;transition:opacity .18s ease,transform .2s ease;}
+.cfp-snow-cap:after{content:"";position:absolute;right:9%;top:1px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:-13px 3px 0 0 #f7fcff,-28px 1px 0 -0.5px #fff,-43px 4px 0 0 #edf7ff;}
+.cfp-snowable.snow-cleared>.cfp-snow-cap{opacity:0;transform:translateY(-7px) scaleX(.85);}
+.snow-mode .VPSnowToggle[aria-pressed="true"],.snow-mode .mobile-snow-toggle[aria-pressed="true"]{border-color:#a8cfe7;}
+@media(prefers-reduced-motion:reduce){.cfp-snow-cap{transition:none;}}
+
+/* More natural full-body Minecraft preview: preserve the full model and animate gently. */
+.CFPHeroVisual .bot-preview{min-height:330px;overflow:visible;}
+.CFPHeroVisual #cfpSkinCanvas{width:250px;height:330px;max-width:100%;object-fit:contain;}
+.cfp-skin-render.skin-stage{min-height:320px;height:320px;overflow:visible;}
+.cfp-skin-render.skin-stage .cfp-skin-viewer{width:230px;height:300px;max-width:100%;object-fit:contain;}
+.VPNavScreen .cfp-skin-render.skin-stage{min-height:270px;height:270px;}
+.VPNavScreen .cfp-skin-render.skin-stage .cfp-skin-viewer{width:200px;height:250px;}
+@media(max-width:640px){.CFPHeroVisual .bot-preview{min-height:290px;}.CFPHeroVisual #cfpSkinCanvas{width:210px;height:290px;}.cfp-skin-render.skin-stage{min-height:270px;height:270px;}.cfp-skin-render.skin-stage .cfp-skin-viewer{width:200px;height:250px;}}
+
+.CFPHeroVisual .cfp-skin-hero{width:250px;height:330px;max-width:100%;object-fit:contain;}
+@media(max-width:640px){.CFPHeroVisual .cfp-skin-hero{width:210px;height:290px;}}
