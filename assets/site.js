@@ -17,6 +17,48 @@
   };
   setTheme(read("cfp-theme","dark"));
 
+  // Render the verified ZynAyush skin as a still, front-facing Minecraft player.
+  const initSkinViewer=()=>{
+    const canvas=document.querySelector("#cfpSkinCanvas");
+    if(!canvas||!window.skinview3d?.SkinViewer)return;
+    const preview=canvas.closest(".bot-preview");
+    if(!preview)return;
+    try{
+      const viewer=new window.skinview3d.SkinViewer({
+        canvas,
+        width:128,
+        height:150,
+        skin:BASE+"assets/zynayush-skin.png",
+        zoom:0.82
+      });
+      viewer.autoRotate=false;
+      viewer.animation=null;
+      if(viewer.controls){
+        viewer.controls.enableRotate=false;
+        viewer.controls.enableZoom=false;
+        viewer.controls.enablePan=false;
+      }
+      const fitViewer=()=>{
+        const tag=preview.querySelector(".bot-name-tag");
+        const availableWidth=Math.max(88,preview.clientWidth-18);
+        const availableHeight=Math.max(110,preview.clientHeight-(tag?.offsetHeight||18)-10);
+        viewer.width=Math.round(availableWidth);
+        viewer.height=Math.round(availableHeight);
+      };
+      if("ResizeObserver"in window){
+        const observer=new ResizeObserver(fitViewer);
+        observer.observe(preview);
+      }else{
+        window.addEventListener("resize",fitViewer,{passive:true});
+      }
+      fitViewer();
+    }catch(error){
+      preview.classList.add("skin-viewer-error");
+      console.error("Could not initialize the CFP skin preview:",error);
+    }
+  };
+  initSkinViewer();
+
   const closeFlyouts=except=>{
     document.querySelectorAll(".VPNavFlyout.open").forEach(f=>{if(f!==except){f.classList.remove("open");f.querySelector(":scope > button")?.setAttribute("aria-expanded","false")}});
   };
