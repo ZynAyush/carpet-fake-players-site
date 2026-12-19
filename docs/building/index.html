@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1b1f"><meta name="description" content="Build Carpet Fake Players source projects for each Minecraft version.">
+<link rel="icon" type="image/svg+xml" href="/carpet-fake-players-site/assets/cfp-mark.svg"><link rel="stylesheet" href="/carpet-fake-players-site/assets/site.css?v=3">
+<title>Build from Source — Carpet Fake Players Wiki</title></head>
+<body>
+<a class="skip-link" href="#VPContent">Skip to content</a>
+<header class="VPNav">
+ <div class="VPNavBar">
+  <div class="wrapper">
+   <div class="container">
+    <div class="title VPNavBarTitle">
+     <a class="title" href="/carpet-fake-players-site/" aria-label="Carpet Fake Players home">
+      <img class="logo" src="/carpet-fake-players-site/assets/cfp-mark.svg" alt="" width="27" height="27">
+      <span>Carpet Fake Players</span>
+     </a>
+    </div>
+    <div class="content">
+     <div class="content-body">
+      <div class="VPNavBarSearch">
+       <button type="button" class="DocSearch" aria-label="Search" data-search-open>
+        <span class="DocSearch-Button-Container"><span class="vp-icon">⌕</span><span class="DocSearch-Button-Placeholder">Search</span></span>
+        <span class="DocSearch-Button-Keys"><kbd class="DocSearch-Button-Key">Ctrl</kbd><kbd class="DocSearch-Button-Key">K</kbd></span>
+       </button>
+      </div>
+      <nav aria-label="Main navigation" class="VPNavBarMenu">
+       <a class="VPNavBarMenuLink" href="/carpet-fake-players-site/" data-nav-route>Home</a>
+       <a class="VPNavBarMenuLink" href="/carpet-fake-players-site/docs/" data-nav-route>Wiki</a>
+       <a class="VPNavBarMenuLink" href="/carpet-fake-players-site/changelog/" data-nav-route>Changelog</a>
+       <div class="VPFlyout VPNavFlyout" data-flyout>
+        <button type="button" class="button" aria-haspopup="true" aria-expanded="false"><span>Tools</span><span class="chevron">⌄</span></button>
+        <div class="VPNavMenu">
+         <div class="VPMenuLink"><a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">⬇ Modrinth downloads <span>↗</span></a></div>
+         <div class="VPMenuLink"><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">⌘ Source repository <span>↗</span></a></div>
+         <div class="VPMenuLink"><a href="https://github.com/ZynAyush/Carpet-Fake-Players/issues" target="_blank" rel="noopener">◈ Issue tracker <span>↗</span></a></div>
+         <div class="VPMenuLink"><a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">◉ Community Discord <span>↗</span></a></div>
+        </div>
+       </div>
+       <div class="VPFlyout VPNavFlyout" data-flyout>
+        <button type="button" class="button" aria-label="Plugin version" aria-haspopup="true" aria-expanded="false"><span>1.1.0</span><span class="chevron">⌄</span></button>
+        <div class="VPNavMenu">
+         <div class="menu-group-label">Published builds</div>
+         <a class="VPVersionOption active" href="https://cdn.modrinth.com/data/L8evXdbb/versions/vN5Pkhvm/Carpet-Fake-Players-26.4-1.1.0.jar" target="_blank" rel="noopener"><span>26.4 / 26.4.1</span><small>1.1.0 · Latest</small></a>
+         <a class="VPVersionOption" href="https://cdn.modrinth.com/data/L8evXdbb/versions/rZylkyzv/Carpet-Fake-Players-26.3-1.0.0.jar" target="_blank" rel="noopener"><span>26.3</span><small>1.0.0</small></a>
+         <a class="VPVersionOption" href="https://cdn.modrinth.com/data/L8evXdbb/versions/Eiz1ltEP/Carpet-Fake-Players-26.2-1.0.0.jar" target="_blank" rel="noopener"><span>26.2</span><small>1.0.0</small></a>
+         <a class="VPVersionOption" href="https://cdn.modrinth.com/data/L8evXdbb/versions/E0oKNSEg/Carpet-Fake-Players-26.1-1.0.0.jar" target="_blank" rel="noopener"><span>26.1.x</span><small>1.0.0</small></a>
+         <div class="VPMenuLink"><a href="https://modrinth.com/plugin/carpetfakeplayer/versions" target="_blank" rel="noopener">All versions on Modrinth ↗</a></div>
+        </div>
+       </div>
+      </nav>
+      <div class="VPNavBarAppearance">
+       <button class="VPSwitchAppearance" type="button" data-theme-toggle role="switch" aria-label="Switch to light theme" aria-checked="true" title="Switch to light theme"><span class="check"><span aria-hidden="true">◐</span></span></button>
+      </div>
+      <div class="VPSocialLinks">
+       <a class="VPSocialLink" href="https://github.com/ZynAyush/Carpet-Fake-Players" aria-label="GitHub" target="_blank" rel="noopener">⌘</a>
+       <a class="VPSocialLink" href="https://discord.gg/gQzXVPCEp8" aria-label="Discord" target="_blank" rel="noopener">◉</a>
+       <a class="VPSocialLink" href="https://modrinth.com/plugin/carpetfakeplayer" aria-label="Modrinth" target="_blank" rel="noopener">◇</a>
+      </div>
+      <div class="VPFlyout VPFlyout VPNolebaseEnhancedReadabilitiesMenu" data-flyout>
+       <button class="button" type="button" aria-label="Layout controls" aria-haspopup="true" aria-expanded="false"><span>▦</span><span class="chevron">⌄</span></button>
+       <div class="VPNavMenu">
+        <div class="layout-heading">Layout Switch</div>
+        <fieldset class="layout-modes" aria-label="Layout switch">
+         <label title="Expand all"><input type="radio" name="layout-mode" value="expand"><span>⛶</span></label>
+         <label title="Expand sidebar with adjustable values"><input type="radio" name="layout-mode" value="sidebar"><span>▤</span></label>
+         <label title="Expand all with adjustable values"><input type="radio" name="layout-mode" value="adjustable"><span>⛶</span></label>
+         <label title="Original width"><input type="radio" name="layout-mode" value="original"><span>⊡</span></label>
+        </fieldset>
+        <div class="layout-control">
+         <div class="row"><label for="VPPageWidth">Page Layout Max Width</label><output id="VPPageWidthValue">100%</output></div>
+         <input id="VPPageWidth" type="range" min="60" max="100" value="100" aria-label="Page layout max width">
+        </div>
+        <div class="layout-control">
+         <div class="row"><label for="VPContentWidth">Content Layout Max Width</label><output id="VPContentWidthValue">80%</output></div>
+         <input id="VPContentWidth" type="range" min="60" max="100" value="80" aria-label="Content layout max width">
+        </div>
+        <div class="layout-foot">Adjust the reading width without changing the document itself.</div>
+       </div>
+      </div>
+      <button class="VPNavBarHamburger" type="button" data-mobile-nav-toggle aria-label="Open mobile navigation" aria-expanded="false">☰</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="VPNavScreen" data-mobile-nav aria-label="Mobile navigation">
+ <div class="mobile-section"><div class="mobile-label">Navigation</div>
+  <a href="/carpet-fake-players-site/">Home <span>↗</span></a>
+  <a href="/carpet-fake-players-site/docs/">Wiki <span>↗</span></a>
+  <a href="/carpet-fake-players-site/changelog/">Changelog <span>↗</span></a>
+ </div>
+ <div class="mobile-section"><div class="mobile-label">Tools &amp; Downloads</div>
+  <a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Modrinth downloads <span>↗</span></a>
+  <a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">Source repository <span>↗</span></a>
+  <a href="https://github.com/ZynAyush/Carpet-Fake-Players/issues" target="_blank" rel="noopener">Report an issue <span>↗</span></a>
+  <a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">Discord <span>↗</span></a>
+ </div>
+ <div class="mobile-section"><div class="mobile-label">Appearance</div><button type="button" data-theme-toggle>Switch light / dark theme <span>◐</span></button></div>
+ <div class="mobile-section"><div class="mobile-label">Minecraft versions</div>
+  <a href="https://cdn.modrinth.com/data/L8evXdbb/versions/vN5Pkhvm/Carpet-Fake-Players-26.4-1.1.0.jar" target="_blank" rel="noopener">26.4 / 26.4.1 · Latest <span>↓</span></a>
+  <a href="https://modrinth.com/plugin/carpetfakeplayer/versions" target="_blank" rel="noopener">All published builds <span>↗</span></a>
+ </div>
+</nav>
+<dialog class="VPDocSearch" id="VPDocSearch" aria-label="Search documentation">
+ <form class="DocSearch-Form" method="dialog"><span class="vp-icon">⌕</span><input id="VPDocSearchInput" type="search" placeholder="Search documentation…" autocomplete="off"><button type="button" data-search-close aria-label="Close search">×</button></form>
+ <div class="DocSearch-Results" id="VPDocSearchResults"></div>
+ <div class="DocSearch-Footer"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span><span>Ctrl K</span></div>
+</dialog>
+<button class="backtop" type="button" data-backtop aria-label="Back to top">↑</button>
+<div class="VPSidebarBackdrop" data-sidebar-backdrop></div>
+ <aside class="VPSidebar" aria-label="Wiki navigation">
+  <div class="curtain"></div>
+  <nav class="nav">
+   <div class="group"><div class="group-label">Getting started</div><div class="group-items"><a class="link " href="/carpet-fake-players-site/docs/" data-path="/carpet-fake-players-site/docs/"><span class="side-icon">⌂</span><span>Overview</span></a><a class="link " href="/carpet-fake-players-site/docs/getting-started/" data-path="/carpet-fake-players-site/docs/getting-started/"><span class="side-icon">01</span><span>Installation</span></a><a class="link " href="/carpet-fake-players-site/docs/getting-started/#first-steps" data-path="/carpet-fake-players-site/docs/getting-started/"><span class="side-icon">02</span><span>First steps</span></a></div></div><div class="group"><div class="group-label">Reference</div><div class="group-items"><a class="link " href="/carpet-fake-players-site/docs/commands/" data-path="/carpet-fake-players-site/docs/commands/"><span class="side-icon">/</span><span>Commands</span></a><a class="link " href="/carpet-fake-players-site/docs/permissions/" data-path="/carpet-fake-players-site/docs/permissions/"><span class="side-icon">⌘</span><span>Permissions</span></a><a class="link " href="/carpet-fake-players-site/docs/configuration/" data-path="/carpet-fake-players-site/docs/configuration/"><span class="side-icon">⚙</span><span>Configuration</span></a><a class="link " href="/carpet-fake-players-site/docs/compatibility/" data-path="/carpet-fake-players-site/docs/compatibility/"><span class="side-icon">◇</span><span>Compatibility</span></a></div></div><div class="group"><div class="group-label">More</div><div class="group-items"><a class="link active" href="/carpet-fake-players-site/docs/building/" data-path="/carpet-fake-players-site/docs/building/"><span class="side-icon">⌁</span><span>Build from source</span></a><a class="link " href="/carpet-fake-players-site/docs/troubleshooting/" data-path="/carpet-fake-players-site/docs/troubleshooting/"><span class="side-icon">?</span><span>Troubleshooting</span></a><a class="link " href="/carpet-fake-players-site/docs/troubleshooting/#release-verification" data-path="/carpet-fake-players-site/docs/troubleshooting/"><span class="side-icon">◈</span><span>Release verification</span></a><a class="link " href="/carpet-fake-players-site/changelog/" data-path="/carpet-fake-players-site/changelog/"><span class="side-icon">▣</span><span>Changelog</span></a></div></div>
+   <div class="group"><div class="group-label">Project links</div><div class="group-items">
+    <a class="link" href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener"><span class="side-icon">↗</span><span>Modrinth downloads</span></a>
+    <a class="link" href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener"><span class="side-icon">↗</span><span>Source repository</span></a>
+    <a class="link" href="https://github.com/ZynAyush/Carpet-Fake-Players/issues" target="_blank" rel="noopener"><span class="side-icon">↗</span><span>Report an issue</span></a>
+   </div></div>
+   <div class="sidebar-note">Carpet Fake Players is a Paper and Purpur plugin. It is not a Fabric Carpet extension.</div>
+  </nav>
+ </aside>
+<main id="VPContent" class="VPContent VPDoc">
+ <div class="container">
+  <div class="content-container">
+   <div class="main">
+    <div class="VPDocHeader">
+     <button class="VPDocSidebarToggle" type="button" data-sidebar-toggle aria-label="Open wiki navigation" aria-expanded="false">☰</button>
+     <nav class="VPDocBreadcrumb"><a href="/carpet-fake-players-site/">Home</a><span>/</span><a href="/carpet-fake-players-site/docs/">Wiki</a><span>/</span><span>Build from Source</span></nav>
+    </div>
+    <div class="doc-kicker">Carpet Fake Players · Wiki</div>
+    <h1>Build from Source</h1>
+    <p class="lead">Build Carpet Fake Players source projects for each Minecraft version.</p>
+    <div class="meta"><span>Paper / Purpur</span><span>Java 25</span><span>Build-specific notes</span></div>
+    
+    <section class="VPDocSection" id="build"><h2>Build from source</h2>
+<p>Each Minecraft target has a separate Gradle project. Use JDK 25 and run the build from the source folder matching the target Minecraft version.</p>
+<h3>Windows</h3><pre><code>.gradlew.bat clean build</code></pre>
+<h3>Linux / macOS</h3><pre><code>./gradlew clean build</code></pre>
+<p>The resulting JAR is written to that source project's <code>build/libs/</code> directory. Build each version separately and test it on the matching Paper or Purpur version. A successful local build is not a substitute for a server compatibility test.</p>
+<div class="inline-links"><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.1-source" target="_blank" rel="noopener">26.1 source ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.2-source" target="_blank" rel="noopener">26.2 source ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/tree/main/Carpet-Fake-Players-26.3-source" target="_blank" rel="noopener">26.3 source ↗</a></div></section>
+    
+    
+    <nav class="VPDocNav"><a href="/carpet-fake-players-site/docs/compatibility/"><small>Previous</small>← Compatibility</a><a href="/carpet-fake-players-site/docs/troubleshooting/"><small>Next</small>Troubleshooting →</a></nav>
+   </div>
+   <div class="VPDocFooter"><span>Carpet Fake Players · Wiki</span><div class="bottom-links"><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">Edit source ↗</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players/issues" target="_blank" rel="noopener">Report documentation issue ↗</a></div></div>
+  </div>
+  <aside class="aside">
+   <div class="VPDocAside"><div class="VPDocAsideOutline"><div class="title">On this page</div><nav id="VPDocToc"></nav></div></div>
+  </aside>
+ </div>
+</main>
+<footer class="VPFooter"><div class="container"><span>Carpet Fake Players · Paper &amp; Purpur</span><nav class="footer-links"><a href="https://modrinth.com/plugin/carpetfakeplayer" target="_blank" rel="noopener">Modrinth</a><a href="https://github.com/ZynAyush/Carpet-Fake-Players" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/gQzXVPCEp8" target="_blank" rel="noopener">Discord</a><a href="/carpet-fake-players-site/changelog/">Changelog</a></nav></div></footer>
+<script src="/carpet-fake-players-site/assets/site.js?v=3" defer></script>
+</body></html>

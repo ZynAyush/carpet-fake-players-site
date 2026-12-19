@@ -1,26 +1,36 @@
 # Carpet Fake Players — Website
 
-Dedicated website and documentation for [Carpet Fake Players](https://modrinth.com/plugin/carpetfakeplayer), the Paper and Purpur plugin by ZynAyush.
+Standalone official-style product website and documentation for [Carpet Fake Players](https://modrinth.com/plugin/carpetfakeplayer), the Paper and Purpur plugin by ZynAyush.
 
-## Site structure
+## Layout
 
-- `index.html` — product overview, features and version downloads
-- `docs/` — installation, commands, permissions, configuration, compatibility, build notes and troubleshooting
-- `changelog/` — published release history
-- `assets/site.css` — shared responsive design system
-- `assets/site.js` — navigation, search, theme, layout controls and code-copy actions
+The site reproduces the structural layout and responsive behavior of the Stonecutter documentation website:
+
+- Fixed 64px navigation with search, product/version menu, theme control, social links and layout settings.
+- Home page with a two-column hero and a four-column feature grid.
+- Documentation pages with a fixed left navigation rail, centered article column and right-side table of contents on desktop.
+- Tablet layout hides the right outline and turns the sidebar into an off-canvas drawer.
+- Mobile layout stacks the home hero, collapses feature cards to one column and provides a compact navigation screen and documentation drawer.
+- Keyboard-accessible search, theme switch, version menu, layout controls and scroll-aware navigation.
+
+## Routes
+
+- `/` — product home
+- `/docs/` — documentation overview
+- `/docs/getting-started/`
+- `/docs/commands/`
+- `/docs/permissions/`
+- `/docs/configuration/`
+- `/docs/compatibility/`
+- `/docs/building/`
+- `/docs/troubleshooting/`
+- `/changelog/` — release history
 
 ## Publishing
 
-GitHub Pages is configured to publish the `main` branch from the repository root.
+GitHub Pages publishes the `main` branch from the repository root.
 
-## Accuracy notes
-
-The Modrinth version list is the source of truth for downloadable JARs. The source repository currently has separate source folders for Minecraft 26.1, 26.2 and 26.3. The current 26.4 / 26.4.1 download is linked from its Modrinth version metadata.
-
-The plugin supports Paper and Purpur. Java 25 is required by the published source projects. Folia, Spigot and standalone Bukkit are not listed as supported.
-
-## Links
+## Product links
 
 - Modrinth: https://modrinth.com/plugin/carpetfakeplayer
 - Source: https://github.com/ZynAyush/Carpet-Fake-Players
