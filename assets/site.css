@@ -638,3 +638,27 @@ html[data-theme="dark"] .theme-track>span:nth-child(1),html[data-theme="light"] 
 @media(max-width:959px){.VPNavFlyout .VPNavMenu{width:min(320px,calc(100vw - 24px))!important;right:0!important;}}
 @media(max-width:640px){.VPNavScreen{padding-left:16px!important;padding-right:16px!important;}.VPNavScreen .VPMenuLink>a{min-height:48px!important;padding:10px 8px!important;}.VPNavFlyout .VPNavMenu{max-height:min(68vh,480px)!important;}}
 @media(max-width:360px){.VPNavScreen .mobile-brand-label,.VPNavFlyout .mobile-brand-label{font-size:12px!important;gap:8px!important;}.VPNavFlyout .VPNavMenu{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;}}
+
+
+/* Mobile sidebar: desktop-style iconography and consistent alignment. */
+.VPNavScreen .mobile-section>a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important;padding:10px 12px!important;border-radius:9px!important;overflow:hidden!important;}
+.VPNavScreen .mobile-nav-link-content{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;min-width:0!important;flex:1 1 auto!important;}
+.VPNavScreen .nav-item-icon{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;min-height:19px!important;max-height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:.92!important;}
+.VPNavScreen .nav-item-icon.brand-icon{fill:currentColor!important;stroke:none!important;}
+.VPNavScreen .nav-item-icon.brand-modrinth{color:#1BD96A!important;}
+.VPNavScreen .nav-item-icon.brand-discord{color:#5865F2!important;}
+.VPNavScreen .nav-item-icon.brand-github{color:var(--vp-c-text-1)!important;}
+.VPNavScreen .mobile-nav-link-text{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:14px!important;line-height:1.4!important;}
+.VPNavScreen .mobile-nav-arrow{display:block!important;flex:0 0 18px!important;width:18px!important;text-align:center!important;color:var(--vp-c-text-3)!important;font-size:14px!important;line-height:1!important;}
+.VPNavScreen .mobile-section>a:hover{background:var(--vp-c-bg-soft)!important;color:var(--vp-c-text-1)!important;}
+/* Keep the mobile drawer fully opaque and above page content; no hero/avatar bleed-through. */
+.VPNavScreen{position:fixed!important;top:64px!important;left:0!important;right:0!important;bottom:0!important;height:calc(100dvh - 64px)!important;max-height:calc(100dvh - 64px)!important;z-index:9999!important;display:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:var(--vp-c-bg)!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:isolate!important;box-sizing:border-box!important;}
+.VPNavScreen.open{display:block!important;}
+body.nav-screen-open{overflow:hidden!important;height:100vh!important;touch-action:none!important;}
+body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-open .CFPHeroVisual{pointer-events:none!important;}
+@supports(height:100dvh){.VPNavScreen{height:calc(100dvh - 64px)!important;max-height:calc(100dvh - 64px)!important;}}
+/* Minecraft in-game player nametag: no pill, no border, no card shadow. */
+.bot-name-tag{position:relative!important;display:inline-block!important;width:max-content!important;max-width:none!important;min-height:0!important;height:auto!important;padding:1px 3px!important;margin:0!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,.25)!important;color:#fff!important;font-family:ui-monospace,Consolas,monospace!important;font-size:12px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-shadow:1px 1px 0 #3f3f3f,-1px -1px 0 #3f3f3f,1px -1px 0 #3f3f3f,-1px 1px 0 #3f3f3f!important;box-shadow:none!important;outline:0!important;}
+.cfp-skin-render.skin-stage .bot-name-tag{position:absolute!important;top:3px!important;left:50%!important;transform:translateX(-50%)!important;z-index:3!important;}
+.CFPHeroVisual .bot-name-tag{margin-bottom:4px!important;}
+@media(max-width:640px){.VPNavScreen{top:64px!important;padding:15px 16px 30px!important;}.VPNavScreen .mobile-section>a{min-height:50px!important;padding:11px 12px!important;}.VPNavScreen .mobile-nav-link-text{font-size:15px!important;}.bot-name-tag{font-size:11px!important;}}
