@@ -569,3 +569,51 @@ html.light .VPFooter{background:linear-gradient(180deg,#f1f5fc 0%,#fff 88%)!impo
 .VPFeatures .heading h2{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.2;}
 .VPFeatures .heading p{max-width:660px;margin:0;font-size:14px;line-height:1.65;text-align:left;}
 @media(max-width:640px){.VPFeatures .heading{display:flex;gap:7px;margin-bottom:20px;text-align:left;}.VPFeatures .heading p{margin:0;text-align:left;}}
+
+
+/* CFP full-body skin viewer: override old thumbnail sizing on every page. */
+.cfp-skin-panel{grid-template-columns:156px minmax(0,1fr)!important;min-height:276px!important;align-items:center!important;gap:12px!important;padding:12px!important;}
+.cfp-skin-render{width:156px!important;height:252px!important;min-height:252px!important;display:grid!important;place-items:center!important;overflow:hidden!important;}
+.cfp-skin-viewer{display:block!important;width:156px!important;height:252px!important;max-width:100%!important;object-fit:contain!important;image-rendering:auto!important;}
+.CFPHeroVisual .bot-preview.skin-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:300px;gap:0;}
+.CFPHeroVisual .cfp-skin-hero{display:block;width:220px;height:300px;max-width:100%;object-fit:contain;}
+/* In-game-style nametag: white Mojang-like UI text with a dark outline, not a generic pill. */
+.bot-name-tag{position:relative;z-index:2;display:inline-block;width:max-content;max-width:100%;padding:3px 6px;border:1px solid rgba(255,255,255,.16);border-radius:2px;background:rgba(0,0,0,.78);color:#fff!important;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.15px;text-align:center;text-shadow:1px 1px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222,0 2px 3px #000;box-shadow:0 2px 5px rgba(0,0,0,.35);white-space:nowrap;}
+.cfp-skin-identity strong{font-family:Arial,Helvetica,sans-serif;font-weight:700;}
+/* True three-position Dark / Light / OLED switch. */
+.VPSwitchAppearance{width:84px!important;height:30px!important;padding:3px!important;border-radius:8px!important;position:relative!important;background:var(--vp-c-bg-soft)!important;border:1px solid var(--vp-c-divider)!important;overflow:hidden;}
+.VPSwitchAppearance .check{display:none!important;}
+.theme-track{position:relative;display:grid;width:100%;height:100%;grid-template-columns:repeat(3,1fr);align-items:center;isolation:isolate;}
+.theme-track>span{z-index:2;text-align:center;font:700 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--vp-c-text-2);transition:color .16s ease;}
+.theme-track>i{position:absolute;z-index:1;left:0;top:0;width:calc(100% / 3);height:100%;border-radius:5px;background:var(--vp-c-brand-1);transform:translateX(0);transition:transform .18s ease;}
+.VPSwitchAppearance[data-theme="light"] .theme-track>i{transform:translateX(100%);}
+.VPSwitchAppearance[data-theme="oled"] .theme-track>i{transform:translateX(200%);}
+.VPSwitchAppearance[data-theme="dark"] .theme-track>span:nth-child(1),.VPSwitchAppearance[data-theme="light"] .theme-track>span:nth-child(2),.VPSwitchAppearance[data-theme="oled"] .theme-track>span:nth-child(3){color:#fff;}
+.mobile-appearance button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.mobile-appearance .theme-track{width:108px;height:26px;flex:0 0 108px;padding:3px;border:1px solid var(--vp-c-divider);border-radius:7px;background:var(--vp-c-bg-soft);}
+/* Official brand colours are consistent on desktop, mobile and Changelog. */
+.brand-icon{display:inline-block;width:18px;height:18px;flex:0 0 18px;vertical-align:middle;fill:currentColor;}
+.brand-discord{color:#5865F2!important;}
+.brand-modrinth{color:#1BD96A!important;}
+.brand-github{color:var(--vp-c-text-1)!important;}
+.VPSocialLink:has(.brand-discord){color:#5865F2!important;}
+.VPSocialLink:has(.brand-modrinth){color:#1BD96A!important;}
+.mobile-brand-label{display:inline-flex;align-items:center;gap:11px;min-width:0;}
+.VPNavScreen a[href*="discord.gg"] .brand-icon{color:#5865F2!important;}
+.VPNavScreen a[href*="modrinth.com"] .brand-icon{color:#1BD96A!important;}
+.VPNavScreen a[href*="github.com"] .brand-icon{color:var(--vp-c-text-1)!important;}
+@media(max-width:640px){.cfp-skin-panel{grid-template-columns:144px minmax(0,1fr)!important;min-height:260px!important;}.cfp-skin-render,.cfp-skin-viewer{width:144px!important;height:236px!important;min-height:236px!important;}.CFPHeroVisual .bot-preview.skin-stage{min-height:260px;}.CFPHeroVisual .cfp-skin-hero{width:180px;height:260px;}}
+@media(max-width:380px){.cfp-skin-panel{grid-template-columns:124px minmax(0,1fr)!important;}.cfp-skin-render,.cfp-skin-viewer{width:124px!important;height:220px!important;min-height:220px!important;}}
+
+/* Single full-body mobile identity card; nametag is positioned over the model. */
+.cfp-skin-panel{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:292px!important;padding:10px 12px 12px!important;}
+.cfp-skin-render.skin-stage{position:relative!important;width:190px!important;height:250px!important;min-height:250px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:visible!important;background:radial-gradient(ellipse at 50% 78%,var(--vp-c-bg-elv),transparent 72%)!important;}
+.cfp-skin-render.skin-stage .cfp-skin-viewer{width:190px!important;height:250px!important;}
+.cfp-skin-render.skin-stage .bot-name-tag{position:absolute!important;top:3px!important;left:50%!important;transform:translateX(-50%)!important;}
+.cfp-skin-identity{margin-top:0!important;align-items:center!important;}
+.cfp-skin-identity span{font-size:9px!important;letter-spacing:.16em!important;}
+html[data-theme="dark"] .theme-track>i{transform:translateX(0)!important;}
+html[data-theme="light"] .theme-track>i{transform:translateX(100%)!important;}
+html[data-theme="oled"] .theme-track>i{transform:translateX(200%)!important;}
+html[data-theme="dark"] .theme-track>span:nth-child(1),html[data-theme="light"] .theme-track>span:nth-child(2),html[data-theme="oled"] .theme-track>span:nth-child(3){color:#fff!important;}
+@media(max-width:640px){.cfp-skin-panel{min-height:292px!important;}.cfp-skin-render.skin-stage,.cfp-skin-render.skin-stage .cfp-skin-viewer{width:190px!important;height:250px!important;min-height:250px!important;}}
