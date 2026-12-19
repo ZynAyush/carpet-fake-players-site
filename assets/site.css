@@ -687,3 +687,7 @@ body.nav-screen-open .VPContent,body.nav-screen-open .VPHero,body.nav-screen-ope
 .xm-snow{pointer-events:none!important;max-width:100vw!important;}
 .xm-cap,.xm-hat{pointer-events:none!important;}
 .VPSnowToggle[aria-pressed="true"],.mobile-snow-toggle[aria-pressed="true"]{border-color:var(--vp-c-brand-1)!important;color:var(--vp-c-text-1)!important;}
+
+/* Keep the page-wide snowfall behind closed navigation only; hide it while a menu is open. */
+body.nav-screen-open .xm-layer,
+body.sidebar-open .xm-layer{visibility:hidden!important;}
