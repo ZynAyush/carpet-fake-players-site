@@ -28,6 +28,22 @@
   };
   setTheme(read("cfp-theme","dark"));
 
+  // Independent seasonal snowfall overlay; it does not change the selected color theme.
+  let snowFrame=0,snowCanvas=null,snowCtx=null,snowflakes=[],snowResize=null;
+  const snowEnabled=()=>read("cfp-snow","off")==="on";
+  const updateSnowButtons=enabled=>document.querySelectorAll("[data-snow-toggle]").forEach(b=>{b.setAttribute("aria-pressed",String(enabled));b.setAttribute("aria-label",`Snowfall ${enabled?"on":"off"}. Turn ${enabled?"off":"on"}.`);b.title=`Snowfall: ${enabled?"On":"Off"}`;const state=b.querySelector("[data-snow-state]");if(state)state.textContent=enabled?"On":"Off";});
+  const stopSnow=()=>{if(snowFrame)cancelAnimationFrame(snowFrame);snowFrame=0;if(snowResize)window.removeEventListener("resize",snowResize);snowResize=null;snowCanvas?.remove();snowCanvas=null;snowCtx=null;snowflakes=[];};
+  const startSnow=()=>{if(snowCanvas||!snowEnabled()||matchMedia("(prefers-reduced-motion: reduce)").matches)return;snowCanvas=document.createElement("canvas");snowCanvas.className="cfp-snowfall";snowCanvas.setAttribute("aria-hidden","true");document.body.append(snowCanvas);snowCtx=snowCanvas.getContext("2d",{alpha:true});if(!snowCtx){stopSnow();return;}
+    const resize=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);snowCanvas.width=Math.round(innerWidth*dpr);snowCanvas.height=Math.round(innerHeight*dpr);snowCanvas.style.width=innerWidth+"px";snowCanvas.style.height=innerHeight+"px";snowCtx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(95,Math.max(28,Math.round(innerWidth/13)));snowflakes=Array.from({length:count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.1,v:.45+Math.random()*1.1,w:.25+Math.random()*.65,p:Math.random()*Math.PI*2}));};
+    snowResize=resize;resize();window.addEventListener("resize",snowResize,{passive:true});let last=0;const draw=t=>{if(!snowCanvas||!snowEnabled())return;if(document.hidden){snowFrame=requestAnimationFrame(draw);return;}const dt=Math.min(2,(t-last)/16.67||1);last=t;snowCtx.clearRect(0,0,innerWidth,innerHeight);snowCtx.fillStyle=root.dataset.theme==="light"?"rgba(91,112,130,.58)":"rgba(235,246,255,.78)";snowCtx.beginPath();for(const f of snowflakes){f.y+=f.v*dt;f.x+=Math.sin(t*.00045+f.p)*f.w*dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x>innerWidth+5)f.x=-5;if(f.x< -5)f.x=innerWidth+5;snowCtx.moveTo(f.x+f.r,f.y);snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);}snowCtx.fill();snowFrame=requestAnimationFrame(draw);};snowFrame=requestAnimationFrame(draw);
+  };
+  const setSnow=enabled=>{write("cfp-snow",enabled?"on":"off");updateSnowButtons(enabled);if(enabled)startSnow();else stopSnow();};
+  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-snow-toggle]").forEach(b=>{b.disabled=reducedMotion.matches;b.addEventListener("click",()=>{if(!reducedMotion.matches)setSnow(!snowEnabled());});});
+  updateSnowButtons(snowEnabled()&&!reducedMotion.matches);if(snowEnabled()&&!reducedMotion.matches)startSnow();
+  reducedMotion.addEventListener?.("change",e=>{document.querySelectorAll("[data-snow-toggle]").forEach(b=>b.disabled=e.matches);if(e.matches){stopSnow();updateSnowButtons(false);}else if(snowEnabled()){updateSnowButtons(true);startSnow();}});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&snowEnabled()&&!snowCanvas)startSnow();});
+
   const closeFlyouts=except=>{
     document.querySelectorAll(".VPNavFlyout.open").forEach(f=>{if(f!==except){f.classList.remove("open");f.querySelector(":scope > button")?.setAttribute("aria-expanded","false")}});
   };
