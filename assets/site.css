@@ -764,3 +764,32 @@ html.oled .xm-layer{background:transparent!important;}
  .VPSwitchAppearance{flex:0 0 44px!important;}
  .VPSocialLinks{gap:10px!important;padding:0 8px!important;}
 }
+
+
+/* Light theme: use dark, defined borders instead of pale outlines. */
+html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual,
+html.light .VPFeature,html[data-theme="light"] .VPFeature,
+html.light .VPCard,html[data-theme="light"] .VPCard,
+html.light .doc-guide-grid>a,html[data-theme="light"] .doc-guide-grid>a,
+html.light .VPDoc .custom-block,html[data-theme="light"] .VPDoc .custom-block,
+html.light .VPDoc pre,html[data-theme="light"] .VPDoc pre,
+html.light .VPDoc blockquote,html[data-theme="light"] .VPDoc blockquote{
+ border-color:#343a40!important;
+}
+html.light .VPNavBar,html[data-theme="light"] .VPNavBar,
+html.light .VPSidebar,html[data-theme="light"] .VPSidebar,
+html.light .VPDocFooter,html[data-theme="light"] .VPDocFooter,
+html.light .VPFooter,html[data-theme="light"] .VPFooter{
+ border-color:#343a40!important;
+}
+html.light .VPNavBarSearch .DocSearch,html[data-theme="light"] .VPNavBarSearch .DocSearch,
+html.light .VPNavFlyout .VPMenu,html[data-theme="light"] .VPNavFlyout .VPMenu,
+html.light .VPNavFlyout .VPMenuLink>a,html[data-theme="light"] .VPNavFlyout .VPMenuLink>a,
+html.light .VPDoc input,html[data-theme="light"] .VPDoc input,
+html.light .VPDoc select,html[data-theme="light"] .VPDoc select,
+html.light .VPDoc textarea,html[data-theme="light"] .VPDoc textarea{
+ border-color:#343a40!important;
+}
+html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
+ border:1px solid #343a40!important;
+}
