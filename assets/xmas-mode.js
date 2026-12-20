@@ -403,6 +403,9 @@
         var keep = want.some(function (w) { return w.el === it.el && w.kind === it.kind; });
         if (!keep) {
           it.node.remove();
+          if (it.changedPosition && it.host && it.host.style.position === 'relative') {
+            it.host.style.position = it.previousPosition;
+          }
           if (ro && !want.some(function (w) { return w.el === it.el; })) ro.unobserve(it.el);
         }
         return keep;
@@ -411,8 +414,33 @@
         if (items.some(function (it) { return it.el === w.el && it.kind === w.kind; })) return;
         var node = el('div', w.kind === 'hat' ? 'xm-hat' : (w.kind === 'lights' ? 'xm-lights' : 'xm-cap'), { 'aria-hidden': 'true' });
         if (w.kind === 'hat') node.appendChild(buildHat());
-        layer.appendChild(node);
-        var it = { el: w.el, kind: w.kind, node: node, width: -1, seed: nextSeed++ * 7919 };
+
+        // Put caps/hats inside the element they decorate. Viewport-fixed overlays drift
+        // on mobile browsers when the layout viewport and visual viewport differ.
+        var host = w.kind === 'hat' ? w.el.parentElement : (w.kind === 'lights' ? layer : w.el);
+        var previousPosition = host && host !== layer ? host.style.position : '';
+        var changedPosition = false;
+        if (host && host !== layer) {
+          if (getComputedStyle(host).position === 'static') {
+            host.style.position = 'relative';
+            changedPosition = true;
+          }
+          node.style.position = 'absolute';
+          node.style.zIndex = '20';
+          node.style.pointerEvents = 'none';
+          host.appendChild(node);
+        } else {
+          node.style.position = 'fixed';
+          node.style.zIndex = String(opts.zIndex);
+          node.style.pointerEvents = 'none';
+          layer.appendChild(node);
+        }
+
+        var it = {
+          el: w.el, host: host, kind: w.kind, node: node, width: -1,
+          seed: nextSeed++ * 7919, changedPosition: changedPosition,
+          previousPosition: previousPosition
+        };
         items.push(it);
         if (ro) ro.observe(w.el);
       });
@@ -440,6 +468,7 @@
       var vh = window.innerHeight, bars = avoidBars();
       for (var i = 0; i < items.length; i++) {
         var it = items[i], r = it.el.getBoundingClientRect();
+        var hostRect = it.host && it.host !== layer ? it.host.getBoundingClientRect() : null;
         var visible = getComputedStyle(it.el).visibility === 'visible' && r.width > 0 && r.height > 0 && r.bottom > -60 && r.top < vh + 60;
         // Hide caps and hats that would draw over a sticky header (but not ones that sit in it).
         if (visible && it.kind !== 'lights') {
@@ -461,12 +490,16 @@
             it.node.appendChild(cap.node);
             it.offY = cap.height; it.offX = cap.over;
           }
-          it.node.style.transform = 'translate(' + (r.left - it.offX) + 'px,' + (r.top - it.offY) + 'px)';
+          it.node.style.left = (-it.offX) + 'px';
+          it.node.style.top = (-it.offY) + 'px';
+          it.node.style.transform = 'none';
         } else if (it.kind === 'hat') {
           var size = Math.max(20, Math.min(72, r.height * 0.95));
           it.node.style.width = size + 'px';
           it.node.style.height = (size * 0.92) + 'px';
-          it.node.style.transform = 'translate(' + (r.left - size * 0.3) + 'px,' + (r.top - size * 0.58) + 'px) rotate(-16deg)';
+          it.node.style.left = (r.left - hostRect.left - size * 0.3) + 'px';
+          it.node.style.top = (r.top - hostRect.top - size * 0.58) + 'px';
+          it.node.style.transform = 'rotate(-16deg)';
         } else if (it.kind === 'lights') {
           var lw = Math.round(r.width);
           if (lw !== it.width) { it.width = lw; it.node.textContent = ''; it.node.appendChild(buildLights(lw)); }
@@ -527,7 +560,12 @@
         window.removeEventListener('resize', schedule);
         if (ro) ro.disconnect();
         if (mo) mo.disconnect();
-        items.forEach(function (it) { it.node.remove(); });
+        items.forEach(function (it) {
+          it.node.remove();
+          if (it.changedPosition && it.host && it.host.style.position === 'relative') {
+            it.host.style.position = it.previousPosition;
+          }
+        });
         items = [];
       }
     };
