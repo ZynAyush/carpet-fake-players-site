@@ -733,3 +733,34 @@ html.oled .xm-layer{background:transparent!important;}
 
 /* Let the locally attached hero snow cap extend just above the showcase border. */
 .VPHero .image{overflow:visible!important;}
+
+
+/* Layout repair: keep the full skin preview inside the hero panel. */
+.VPHero .image{height:360px!important;min-height:360px!important;overflow:visible!important;}
+.CFPHeroVisual{height:360px!important;min-height:360px!important;grid-template-columns: minmax(190px, 34%) minmax(0,1fr)!important;align-items:stretch!important;}
+.CFPHeroVisual .bot-preview{height:100%!important;min-height:0!important;max-height:100%!important;overflow:visible!important;}
+.CFPHeroVisual #cfpSkinCanvas{width:230px!important;height:320px!important;max-width:100%!important;max-height:100%!important;}
+.CFPHeroVisual .terminal{min-width:0!important;align-self:center!important;}
+.CFPHeroVisual .terminal-commands{min-width:0!important;}
+@media(max-width:959px){
+ .VPHero .image{height:360px!important;min-height:360px!important;}
+ .CFPHeroVisual{height:360px!important;min-height:360px!important;grid-template-columns:minmax(160px,32%) minmax(0,1fr)!important;}
+}
+@media(max-width:640px){
+ .VPHero .image{height:320px!important;min-height:320px!important;}
+ .CFPHeroVisual{height:320px!important;min-height:320px!important;grid-template-columns: minmax(94px,30%) minmax(0,1fr)!important;gap:9px!important;padding:13px 12px!important;}
+ .CFPHeroVisual #cfpSkinCanvas{width:190px!important;height:280px!important;}
+ .CFPHeroVisual .terminal-head{gap:6px!important;flex-wrap:wrap!important;}
+ .CFPHeroVisual .terminal-platform{white-space:nowrap!important;}
+}
+
+/* Compact navigation: prevent controls from squeezing into the menu. */
+@media(min-width:1280px){
+ .VPNavBar .content-body{gap:clamp(10px,1.2vw,20px)!important;}
+ .VPNavBarSearch{flex:1 1 120px!important;min-width:90px!important;}
+ .VPNavBarMenu{flex:0 1 auto!important;gap:clamp(10px,1.15vw,18px)!important;}
+ .VPNavBarAppearance{flex:0 0 auto!important;width:auto!important;gap:8px!important;padding:0 6px!important;}
+ .VPSnowToggle{white-space:nowrap!important;flex:0 0 auto!important;}
+ .VPSwitchAppearance{flex:0 0 44px!important;}
+ .VPSocialLinks{gap:10px!important;padding:0 8px!important;}
+}
