@@ -44,7 +44,7 @@
   // ---------- styles (also shipped as xmas-mode.css) ----------
 
   var CSS = [
-    '.xm-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict}',
+    '.xm-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:none}',
     '.xm-layer *{pointer-events:none}',
     '.xm-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}',
     '.xm-cap,.xm-hat{position:fixed;top:0;left:0;will-change:transform}',
@@ -438,9 +438,6 @@
     function place() {
       raf = 0;
       var vh = window.innerHeight, bars = avoidBars();
-      // Decorations are positioned inside the contained overlay, so convert viewport
-      // coordinates from getBoundingClientRect() into overlay-local coordinates.
-      var layerRect = layer.getBoundingClientRect();
       for (var i = 0; i < items.length; i++) {
         var it = items[i], r = it.el.getBoundingClientRect();
         var visible = getComputedStyle(it.el).visibility === 'visible' && r.width > 0 && r.height > 0 && r.bottom > -60 && r.top < vh + 60;
@@ -464,17 +461,17 @@
             it.node.appendChild(cap.node);
             it.offY = cap.height; it.offX = cap.over;
           }
-          it.node.style.transform = 'translate(' + (r.left - layerRect.left - it.offX) + 'px,' + (r.top - layerRect.top - it.offY) + 'px)';
+          it.node.style.transform = 'translate(' + (r.left - it.offX) + 'px,' + (r.top - it.offY) + 'px)';
         } else if (it.kind === 'hat') {
           var size = Math.max(20, Math.min(72, r.height * 0.95));
           it.node.style.width = size + 'px';
           it.node.style.height = (size * 0.92) + 'px';
-          it.node.style.transform = 'translate(' + (r.left - layerRect.left - size * 0.3) + 'px,' + (r.top - layerRect.top - size * 0.58) + 'px) rotate(-16deg)';
+          it.node.style.transform = 'translate(' + (r.left - size * 0.3) + 'px,' + (r.top - size * 0.58) + 'px) rotate(-16deg)';
         } else if (it.kind === 'lights') {
           var lw = Math.round(r.width);
           if (lw !== it.width) { it.width = lw; it.node.textContent = ''; it.node.appendChild(buildLights(lw)); }
           it.node.style.width = lw + 'px';
-          it.node.style.transform = 'translate(' + (r.left - layerRect.left) + 'px,' + (r.bottom - layerRect.top - 3) + 'px)';
+          it.node.style.transform = 'translate(' + (r.left) + 'px,' + (r.bottom - 3) + 'px)';
         }
       }
     }
