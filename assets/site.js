@@ -35,7 +35,7 @@
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:document.querySelector('.VPDoc')?'heavy':'medium',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
+    force:true,intensity:'medium',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{
