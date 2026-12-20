@@ -180,8 +180,8 @@
 
   // ---------- snow ----------
 
-  var DENSITY = { light: 0.00005, medium: 0.0001, heavy: 0.0002 };
-  var MAX_FLAKES = { light: 120, medium: 240, heavy: 420 };
+  var DENSITY = { light: 0.000025, medium: 0.000045, heavy: 0.0002 };
+  var MAX_FLAKES = { light: 80, medium: 110, heavy: 420 };
 
   function Snow(layer, opts) {
     var canvas = el('canvas', 'xm-snow', { 'aria-hidden': 'true' });
