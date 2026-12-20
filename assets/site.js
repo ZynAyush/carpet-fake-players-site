@@ -29,9 +29,9 @@
   setTheme(read("cfp-theme","dark"));
 
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
-  // Restore tracked snow caps and the logo hat, using only stable visible UI targets.
+  // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
   const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='.VPFeature,.VPCard,.VPButton,.VPSocialLink,.VPNavBarSearch,.VPMenu,.VPNavFlyout,.cfp-skin-panel,.bot-preview,.terminal-command';
+  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.bot-preview';
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
