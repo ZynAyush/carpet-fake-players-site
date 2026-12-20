@@ -711,3 +711,8 @@ html.oled .VPDoc p,html.oled .VPDoc li,html.oled .VPDoc td{color:#d0d0d0!importa
 html.oled .VPNavBarSearch .DocSearch,html.oled .VPNavFlyout .VPMenu,html.oled .VPNavFlyout .VPMenuLink>a{background:#050505!important;border-color:#242424!important;color:#fff!important;}
 html.oled .VPButton{filter:contrast(1.08);}
 html.oled .xm-layer{background:transparent!important;}
+
+
+/* Desktop snowfall alignment: anchor the canvas to the full-screen overlay layer. */
+.xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:layout style!important;}
+.xm-layer>.xm-snow{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;display:block!important;}
