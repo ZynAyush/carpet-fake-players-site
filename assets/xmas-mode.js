@@ -204,7 +204,7 @@
         x: Math.random() * w,
         y: anyY ? Math.random() * h : -10 - Math.random() * 40,
         z: z,
-        r: 1.5 + z * 2.8,
+        r: 0.75 + z * 0.9,
         vy: 22 + z * 58,
         amp: 6 + Math.random() * 18,
         freq: 0.4 + Math.random() * 0.8,
@@ -242,28 +242,18 @@
         f.x += (wind * (0.4 + f.z) + Math.cos(sec * f.freq + f.phase) * f.amp * 0.6) * dt;
         if (f.y > h + 8) { flakes[i] = flake(false); continue; }
         if (f.x > w + 8) f.x = -8; else if (f.x < -8) f.x = w + 8;
-        // Draw recognizable six-armed snow crystals instead of tiny round dots.
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(sec * (0.12 + f.z * 0.18) + f.phase * 0.08);
+        // Small, soft snow dots (no decorative crystal/snowflake shapes).
+        ctx.beginPath();
         ctx.globalAlpha = f.a;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = Math.max(1, f.r * 0.48);
-        ctx.lineCap = 'round';
-        var arm = f.r * 2.15;
-        for (var a = 0; a < 6; a++) {
-          ctx.rotate(Math.PI / 3);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, -arm);
-          ctx.moveTo(0, -arm * 0.58);
-          ctx.lineTo(-arm * 0.28, -arm * 0.86);
-          ctx.moveTo(0, -arm * 0.58);
-          ctx.lineTo(arm * 0.28, -arm * 0.86);
+        ctx.fillStyle = color;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (edge) {
+          ctx.globalAlpha = f.a * 0.35;
+          ctx.lineWidth = 0.45;
+          ctx.strokeStyle = edge;
           ctx.stroke();
         }
-        if (edge) { ctx.globalAlpha = f.a * 0.5; ctx.lineWidth = 0.6; ctx.strokeStyle = edge; ctx.stroke(); }
-        ctx.restore();
       }
       ctx.globalAlpha = 1;
     }
