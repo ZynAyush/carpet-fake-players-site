@@ -31,7 +31,7 @@
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
   // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
   const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.bot-preview';
+  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel';
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
