@@ -713,9 +713,9 @@ html.oled .VPButton{filter:contrast(1.08);}
 html.oled .xm-layer{background:transparent!important;}
 
 
-/* Desktop snowfall alignment: anchor the canvas to the full-screen overlay layer. */
-.xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:layout style!important;}
-.xm-layer>.xm-snow{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;display:block!important;}
+/* Preserve the upstream viewport-fixed positioning used by xmas-mode's element tracker. */
+.xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:strict!important;}
+.xm-layer>.xm-snow{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;display:block!important;}
 
 
 /* Tablet and compact desktop navigation: keep appearance control visible. */
