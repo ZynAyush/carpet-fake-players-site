@@ -716,3 +716,16 @@ html.oled .xm-layer{background:transparent!important;}
 /* Desktop snowfall alignment: anchor the canvas to the full-screen overlay layer. */
 .xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:layout style!important;}
 .xm-layer>.xm-snow{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;display:block!important;}
+
+
+/* Tablet and compact desktop navigation: keep appearance control visible. */
+@media (min-width:641px) and (max-width:1279px){
+  .VPNavBarAppearance{display:flex!important;flex:0 0 48px!important;width:48px!important;height:64px!important;margin-left:4px!important;}
+  .VPNavBarAppearance .VPSnowToggle{display:none!important;}
+  .VPNavBarAppearance .VPSwitchAppearance{display:block!important;flex:0 0 44px!important;}
+  .VPSocialLinks{display:none!important;}
+  .VPNavBar .content{min-width:0!important;flex:1 1 auto!important;}
+  .VPNavBar .content-body{min-width:0!important;gap:8px!important;}
+  .VPNavBarMenu{min-width:0!important;flex:0 1 auto!important;gap:12px!important;}
+  .VPNavBarSearch{min-width:0!important;flex:1 1 150px!important;}
+}
