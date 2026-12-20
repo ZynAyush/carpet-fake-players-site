@@ -29,9 +29,13 @@
   setTheme(read("cfp-theme","dark"));
 
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
-  // Falling snow only: disable tracked caps/hats, which can detach from their elements on desktop layouts.
+  // Restore tracked snow caps and the logo hat, using only stable visible UI targets.
+  const xmasCapSelector='[data-xmas-cap]';
+  const xmasCapTargets='.VPFeature,.VPCard,.VPButton,.VPSocialLink,.VPNavBarSearch,.VPMenu,.VPNavFlyout,.cfp-skin-panel,.bot-preview,.terminal-command';
+  document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
+  document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:document.querySelector('.VPDoc')?'heavy':'medium',snow:true,lights:false,caps:false,hat:false,toggle:false,respectReducedMotion:true
+    force:true,intensity:document.querySelector('.VPDoc')?'heavy':'medium',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{
