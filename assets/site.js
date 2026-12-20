@@ -1,6 +1,6 @@
 (() => {
   const root=document.documentElement;
-  const BASE="/carpet-fake-players-site/";
+  const BASE="/carpetfakeplayer/";
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
   const themeOrder=["dark","light","oled"];
@@ -256,7 +256,7 @@
 
 // Render the real 64x64 player skin as a complete front-facing Minecraft model.
 (() => {
-  const skinUrl = "/carpet-fake-players-site/assets/zynayush-skin.png?v=11";
+  const skinUrl = "/carpetfakeplayer/assets/zynayush-skin.png?v=11";
   const initialized = new WeakMap();
   const createViewer = (canvas) => {
     if (!window.skinview3d || initialized.has(canvas)) return;
