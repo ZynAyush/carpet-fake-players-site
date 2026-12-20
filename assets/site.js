@@ -29,12 +29,9 @@
   setTheme(read("cfp-theme","dark"));
 
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
-  const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='button:not([data-theme-toggle]):not(.VPSidebar *),.VPSocialLink,.VPFeature,.VPCard,.VPMenu,.VPNavFlyout,.DocSearch,#VPDocSearch,.VPHomeFeature,.terminal-command,.cfp-skin-panel,.bot-preview,.VPNavBarSearch,.VPNavScreen .mobile-section>a,.VPVersionOption';
-  document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
-  document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
+  // Falling snow only: disable tracked caps/hats, which can detach from their elements on desktop layouts.
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:document.querySelector('.VPDoc')?'heavy':'medium',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',toggle:false,respectReducedMotion:true
+    force:true,intensity:document.querySelector('.VPDoc')?'heavy':'medium',snow:true,lights:false,caps:false,hat:false,toggle:false,respectReducedMotion:true
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{
