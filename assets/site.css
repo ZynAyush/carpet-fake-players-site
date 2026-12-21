@@ -800,7 +800,7 @@ html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
   --spotlight-color:rgba(96,193,125,.075);
   --spotlight-size:320px;
 }
-html.light{--spotlight-color:rgba(77,152,98,.07);}
+html.light{--spotlight-color:rgba(77,152,98,.15);}
 html.oled{--spotlight-color:rgba(255,255,255,.055);}
 body{background-image:none!important;}
 body::after{
