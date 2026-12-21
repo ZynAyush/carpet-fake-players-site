@@ -714,8 +714,8 @@ html.oled .xm-layer{background:transparent!important;}
 
 
 /* Preserve the upstream viewport-fixed positioning used by xmas-mode's element tracker. */
-.xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:strict!important;}
-.xm-layer>.xm-snow{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;display:block!important;}
+ .xm-layer{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;contain:none!important;visibility:visible!important;opacity:1!important;}
+ .xm-layer>.xm-snow{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;}
 
 
 /* Tablet and compact desktop navigation: keep appearance control visible. */
@@ -795,23 +795,22 @@ html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
 }
 
 
-/* Cursor spotlight: transparent overlay remains visible above opaque content panels. */
+/* Soft cursor spotlight: restrained on every theme and never blocks decorations. */
 :root{
-  --spotlight-color:rgba(96,193,125,.17);
-  --spotlight-size:420px;
+  --spotlight-color:rgba(96,193,125,.12);
+  --spotlight-size:360px;
 }
-html.light{--spotlight-color:rgba(77,152,98,.16);}
-html.oled{--spotlight-color:rgba(82,150,255,.20);}
+html.light{--spotlight-color:rgba(77,152,98,.12);}
+html.oled{--spotlight-color:rgba(255,255,255,.09);}
 body{background-image:none!important;}
 body::after{
   content:"";
   position:fixed;
   inset:0;
   z-index:999;
-  pointer-events:none;
-  background:radial-gradient(circle var(--spotlight-size) at var(--spot-x,50%) var(--spot-y,18%),var(--spotlight-color),transparent 72%);
-  opacity:1;
+  pointer-events:none!important;
+  background:radial-gradient(circle var(--spotlight-size) at var(--spot-x,50%) var(--spot-y,18%),var(--spotlight-color) 0%,transparent 72%);
 }
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+@media (hover:none),(pointer:coarse){
   body::after{display:none;}
 }
