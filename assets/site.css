@@ -793,3 +793,19 @@ html.light .VPDoc textarea,html[data-theme="light"] .VPDoc textarea{
 html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
  border:1px solid #343a40!important;
 }
+
+
+/* Cursor spotlight: a subtle, theme-aware pool of light following the mouse. */
+:root{
+  --spotlight-color:rgba(96,193,125,.13);
+  --spotlight-size:460px;
+}
+html.light{--spotlight-color:rgba(77,152,98,.12);}
+html.oled{--spotlight-color:rgba(82,150,255,.15);}
+body{
+  background-image:radial-gradient(circle var(--spotlight-size) at var(--spot-x,50%) var(--spot-y,18%),var(--spotlight-color),transparent 72%);
+  background-attachment:fixed;
+}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  body{background-image:none;}
+}

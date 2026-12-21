@@ -28,6 +28,23 @@
   };
   setTheme(read("cfp-theme","dark"));
 
+  // Theme-aware cursor spotlight. Only track a real mouse pointer.
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let lastSpotlightUpdate=0;
+    document.addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse")return;
+      const now=performance.now();
+      if(now-lastSpotlightUpdate<16)return;
+      lastSpotlightUpdate=now;
+      root.style.setProperty("--spot-x",e.clientX+"px");
+      root.style.setProperty("--spot-y",e.clientY+"px");
+    },{passive:true});
+    document.addEventListener("pointerleave",()=>{
+      root.style.setProperty("--spot-x","50%");
+      root.style.setProperty("--spot-y","18%");
+    });
+  }
+
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
   // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
   const xmasCapSelector='[data-xmas-cap]';
