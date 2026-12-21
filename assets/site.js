@@ -29,10 +29,10 @@
   setTheme(read("cfp-theme","dark"));
 
   // Theme-aware cursor spotlight. Only track a real mouse pointer.
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
     let lastSpotlightUpdate=0;
     document.addEventListener("pointermove",e=>{
-      if(e.pointerType!=="mouse")return;
+      if(e.pointerType&&e.pointerType!=="mouse")return;
       const now=performance.now();
       if(now-lastSpotlightUpdate<16)return;
       lastSpotlightUpdate=now;

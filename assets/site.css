@@ -795,17 +795,23 @@ html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
 }
 
 
-/* Cursor spotlight: a subtle, theme-aware pool of light following the mouse. */
+/* Cursor spotlight: transparent overlay remains visible above opaque content panels. */
 :root{
-  --spotlight-color:rgba(96,193,125,.13);
-  --spotlight-size:460px;
+  --spotlight-color:rgba(96,193,125,.17);
+  --spotlight-size:420px;
 }
-html.light{--spotlight-color:rgba(77,152,98,.12);}
-html.oled{--spotlight-color:rgba(82,150,255,.15);}
-body{
-  background-image:radial-gradient(circle var(--spotlight-size) at var(--spot-x,50%) var(--spot-y,18%),var(--spotlight-color),transparent 72%);
-  background-attachment:fixed;
+html.light{--spotlight-color:rgba(77,152,98,.16);}
+html.oled{--spotlight-color:rgba(82,150,255,.20);}
+body{background-image:none!important;}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:999;
+  pointer-events:none;
+  background:radial-gradient(circle var(--spotlight-size) at var(--spot-x,50%) var(--spot-y,18%),var(--spotlight-color),transparent 72%);
+  opacity:1;
 }
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
-  body{background-image:none;}
+  body::after{display:none;}
 }
