@@ -131,7 +131,13 @@
 <tr><td><code>bot.reload</code></td><td>Reload plugin configuration</td><td>op</td></tr>
 <tr><td><code>bot.mine</code></td><td>Administrator-only mining action</td><td>op</td></tr>
 </tbody></table>
-<p><code>bot.admin</code> includes the administrative child permissions declared in the plugin metadata. <code>bot.player</code> includes normal owned-bot and rejoin permissions. <code>bot.action</code> includes normal use permission. Ownership checks are separate from permission checks: a general command permission does not automatically grant control over another player's bot.</p></section>
+<p><code>bot.admin</code> includes the administrative child permissions declared in the plugin metadata. <code>bot.player</code> includes normal owned-bot and rejoin permissions. <code>bot.action</code> includes normal use permission. Ownership checks are separate from permission checks: a general command permission does not automatically grant control over another player's bot.</p>
+<h2 id="normal-players">Recommended setup for non-OP players</h2>
+<p>For a typical survival server, grant the normal player permission to your default LuckPerms group. This lets non-operator players use the standard <code>/bot</code> commands on bots they own, and rejoin their own saved bots when rejoin is enabled in the plugin configuration.</p>
+<pre><code>/lp group default permission set bot.player true</code></pre>
+<p><code>bot.player</code> already includes <code>bot.use</code> and <code>bot.rejoin</code>, so you do not need to grant those separately. Players can spawn and manage their own bots, use the normal bot controls, and remove their own bots. Ownership checks still prevent them from controlling other players' bots.</p>
+<div class="custom-block warning"><p class="custom-block-title">Do not grant admin permissions to the default group</p><p>Do not give <code>bot.*</code>, <code>bot.admin</code>, <code>bot.mine</code>, <code>bot.kill-other</code>, <code>bot.original</code>, <code>bot.original.grant</code> or <code>bot.reload</code> to ordinary players. These expose administrative or restricted actions. Keep them operator-only unless you intentionally want to delegate a specific capability.</p></div>
+<p>If you want players to use only the basic bot commands without rejoin access, grant <code>bot.use</code> instead. The <code>bot.player</code> node is the recommended one-permission setup for normal use.</p></section>
     
     
     <nav class="VPDocNav"><a href="/carpetfakeplayer/docs/commands/"><small>Previous</small>← Commands</a><a href="/carpetfakeplayer/docs/configuration/"><small>Next</small>Configuration →</a></nav>
