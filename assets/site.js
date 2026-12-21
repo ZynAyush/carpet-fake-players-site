@@ -28,20 +28,36 @@
   };
   setTheme(read("cfp-theme","dark"));
 
-  // Theme-aware cursor spotlight. Only track a real mouse pointer.
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  // Cursor spotlight: persistent preference with a visible desktop/mobile control.
+  const spotlightButtons=document.querySelectorAll('[data-spotlight-toggle]');
+  const setSpotlight=enabled=>{
+    root.classList.toggle('spotlight-off',!enabled);
+    spotlightButtons.forEach(button=>{
+      button.setAttribute('aria-pressed',String(enabled));
+      button.setAttribute('aria-label',`Cursor spotlight: ${enabled?'On':'Off'}. Turn ${enabled?'off':'on'}.`);
+      button.title=`Cursor spotlight: ${enabled?'On':'Off'}`;
+      const state=button.querySelector('[data-spotlight-state]');
+      if(state)state.textContent=enabled?'On':'Off';
+    });
+    try{localStorage.setItem('cfp-spotlight',enabled?'on':'off')}catch(_){}
+  };
+  let spotlightEnabled=true;
+  try{spotlightEnabled=localStorage.getItem('cfp-spotlight')!=='off'}catch(_){}
+  setSpotlight(spotlightEnabled);
+  spotlightButtons.forEach(button=>button.addEventListener('click',()=>setSpotlight(root.classList.contains('spotlight-off'))));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     let lastSpotlightUpdate=0;
-    document.addEventListener("pointermove",e=>{
-      if(e.pointerType&&e.pointerType!=="mouse")return;
+    document.addEventListener('pointermove',e=>{
+      if(e.pointerType&&e.pointerType!=='mouse')return;
       const now=performance.now();
       if(now-lastSpotlightUpdate<16)return;
       lastSpotlightUpdate=now;
-      root.style.setProperty("--spot-x",e.clientX+"px");
-      root.style.setProperty("--spot-y",e.clientY+"px");
+      root.style.setProperty('--spot-x',e.clientX+'px');
+      root.style.setProperty('--spot-y',e.clientY+'px');
     },{passive:true});
-    document.addEventListener("pointerleave",()=>{
-      root.style.setProperty("--spot-x","50%");
-      root.style.setProperty("--spot-y","18%");
+    document.addEventListener('pointerleave',()=>{
+      root.style.setProperty('--spot-x','50%');
+      root.style.setProperty('--spot-y','18%');
     });
   }
 
@@ -62,6 +78,7 @@
       b.setAttribute('aria-label',`Christmas mode ${enabled?'on':'off'}. Turn ${enabled?'off':'on'}.`);
       b.title=`Christmas mode: ${enabled?'On':'Off'}`;
       const state=b.querySelector('[data-snow-state]');if(state)state.textContent=enabled?'On':'Off';
+      b.classList.toggle('is-active',enabled);
     });
   };
   updateSnowButtons(snowIsOn());
