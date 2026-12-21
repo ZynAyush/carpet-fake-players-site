@@ -13,7 +13,7 @@
     root.dataset.theme=next;
     root.style.colorScheme=next==="light"?"light":"dark";
     const themeMeta=document.querySelector('meta[name="theme-color"]');
-    if(themeMeta)themeMeta.content=next==="light"?"#ffffff":next==="oled"?"#000000":"#1b1b1f";
+    if(themeMeta)themeMeta.content=next==="light"?"#e7eff7":next==="oled"?"#000000":"#1b1b1f";
     write("cfp-theme",next);
     const nextMode=themeOrder[(themeOrder.indexOf(next)+1)%themeOrder.length];
     const labels={dark:"Dark",light:"Light",oled:"OLED"};
@@ -28,31 +28,47 @@
   };
   setTheme(read("cfp-theme","dark"));
 
-  // Theme-aware cursor spotlight. Only track a real mouse pointer.
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  // Cursor spotlight: persistent preference with a visible desktop/mobile control.
+  const spotlightButtons=document.querySelectorAll('[data-spotlight-toggle]');
+  const setSpotlight=enabled=>{
+    root.classList.toggle('spotlight-off',!enabled);
+    spotlightButtons.forEach(button=>{
+      button.setAttribute('aria-pressed',String(enabled));
+      button.setAttribute('aria-label',`Cursor spotlight: ${enabled?'On':'Off'}. Turn ${enabled?'off':'on'}.`);
+      button.title=`Cursor spotlight: ${enabled?'On':'Off'}`;
+      const state=button.querySelector('[data-spotlight-state]');
+      if(state)state.textContent=enabled?'On':'Off';
+    });
+    try{localStorage.setItem('cfp-spotlight',enabled?'on':'off')}catch(_){}
+  };
+  let spotlightEnabled=true;
+  try{spotlightEnabled=localStorage.getItem('cfp-spotlight')!=='off'}catch(_){}
+  setSpotlight(spotlightEnabled);
+  spotlightButtons.forEach(button=>button.addEventListener('click',()=>setSpotlight(root.classList.contains('spotlight-off'))));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     let lastSpotlightUpdate=0;
-    document.addEventListener("pointermove",e=>{
-      if(e.pointerType&&e.pointerType!=="mouse")return;
+    document.addEventListener('pointermove',e=>{
+      if(e.pointerType&&e.pointerType!=='mouse')return;
       const now=performance.now();
       if(now-lastSpotlightUpdate<16)return;
       lastSpotlightUpdate=now;
-      root.style.setProperty("--spot-x",e.clientX+"px");
-      root.style.setProperty("--spot-y",e.clientY+"px");
+      root.style.setProperty('--spot-x',e.clientX+'px');
+      root.style.setProperty('--spot-y',e.clientY+'px');
     },{passive:true});
-    document.addEventListener("pointerleave",()=>{
-      root.style.setProperty("--spot-x","50%");
-      root.style.setProperty("--spot-y","18%");
+    document.addEventListener('pointerleave',()=>{
+      root.style.setProperty('--spot-x','50%');
+      root.style.setProperty('--spot-y','18%');
     });
   }
 
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
   // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
   const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.VPDoc .custom-block,.doc-guide-grid>a,.VPDocNav a';
+  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.VPDoc .custom-block,.VPDoc pre,.VPDoc blockquote,.VPDoc table,.VPDoc .VPDocSection > h2,.VPDoc .VPDocSection > h3,.doc-guide-grid>a,.VPDocNav a,.VPDocFooter a';
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:'heavy',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:false
+    force:true,persist:false,intensity:'heavy',snow:true,snowColor:'auto',lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{
@@ -62,6 +78,7 @@
       b.setAttribute('aria-label',`Christmas mode ${enabled?'on':'off'}. Turn ${enabled?'off':'on'}.`);
       b.title=`Christmas mode: ${enabled?'On':'Off'}`;
       const state=b.querySelector('[data-snow-state]');if(state)state.textContent=enabled?'On':'Off';
+      b.classList.toggle('is-active',enabled);
     });
   };
   updateSnowButtons(snowIsOn());

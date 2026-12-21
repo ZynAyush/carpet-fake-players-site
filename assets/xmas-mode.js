@@ -190,8 +190,8 @@
     var auto = opts.snowColor === 'auto', light, color, edge, lastCheck = 0;
     function pickColor() {
       light = auto ? pageIsLight() : false;
-      color = auto ? (light ? '#b8c9df' : '#ffffff') : opts.snowColor;
-      edge = light ? 'rgba(90,115,150,.38)' : null;
+      color = auto ? '#ffffff' : opts.snowColor;
+      edge = light ? 'rgba(47,76,108,.9)' : null;
     }
     pickColor();
     var density = DENSITY[opts.intensity] || DENSITY.medium;
@@ -250,7 +250,7 @@
         ctx.fill();
         if (edge) {
           ctx.globalAlpha = f.a * 0.35;
-          ctx.lineWidth = 0.45;
+          ctx.lineWidth = 0.7;
           ctx.strokeStyle = edge;
           ctx.stroke();
         }
