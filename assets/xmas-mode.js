@@ -187,10 +187,19 @@
     var canvas = el('canvas', 'xm-snow', { 'aria-hidden': 'true' });
     layer.appendChild(canvas);
     var ctx = canvas.getContext('2d');
-    var auto = opts.snowColor === 'auto', light, color, edge, lastCheck = 0;
+    var auto = opts.snowColor === 'auto', light, color, palette = [], edge, lastCheck = 0;
     function pickColor() {
       light = auto ? pageIsLight() : false;
-      color = auto ? (light ? '#c3d3e6' : '#ffffff') : opts.snowColor;
+      if (auto) {
+        // Soft colour variation keeps the snowfall visible without turning it into confetti.
+        palette = light
+          ? ['#719bc8', '#917fc2', '#65a895', '#bd83a2']
+          : ['#b8e1ff', '#d7c8ff', '#b9efdf', '#ffd0e6'];
+        color = palette[0];
+      } else {
+        color = opts.snowColor;
+        palette = [color];
+      }
       edge = light ? 'rgba(90,115,150,.45)' : null;
     }
     pickColor();
@@ -209,6 +218,7 @@
         amp: 6 + Math.random() * 18,
         freq: 0.4 + Math.random() * 0.8,
         phase: Math.random() * Math.PI * 2,
+        tone: Math.floor(Math.random() * 4),
         a: 0.35 + z * 0.6
       };
     }
@@ -245,7 +255,7 @@
         // Small, soft snow dots (no decorative crystal/snowflake shapes).
         ctx.beginPath();
         ctx.globalAlpha = f.a;
-        ctx.fillStyle = color;
+        ctx.fillStyle = palette[f.tone % palette.length] || color;
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         if (edge) {
@@ -334,7 +344,7 @@
   function buildCap(width, seed) {
     var r = rng(seed);
     var over = Math.min(5, Math.max(2, width * 0.008)), W = width + over * 2;
-    // A thin, softly uneven dusting instead of the old thick snow-bank shape.
+    // Thin pastel frost instead of a thick white snow bank.
     var H = Math.max(4, Math.min(6, width * 0.012));
     var bumps = Math.max(3, Math.round(W / 55));
     var step = W / bumps;
@@ -351,11 +361,19 @@
     var s = svg('svg', { width: W, height: base + 2, viewBox: '0 0 ' + W + ' ' + (base + 2) });
     var id = 'xm-cg' + seed;
     var g = svg('linearGradient', { id: id, x1: '0', y1: '0', x2: '0', y2: '1' });
-    g.appendChild(svg('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '.94' }));
-    g.appendChild(svg('stop', { offset: '65%', 'stop-color': '#f6f9fc', 'stop-opacity': '.86' }));
-    g.appendChild(svg('stop', { offset: '100%', 'stop-color': '#dfe7ef', 'stop-opacity': '.62' }));
+    var tones = [
+      ['#d7eaff', '#a9d4ff', '#78b4ee'],
+      ['#e5ddff', '#c5b5ff', '#9b8de5'],
+      ['#d5f5ed', '#a7e8d7', '#70c5ad'],
+      ['#ffe1ef', '#ffc0dc', '#e99abb'],
+      ['#d8e8ff', '#b7cfff', '#8caeea']
+    ];
+    var tone = tones[Math.abs(seed) % tones.length];
+    g.appendChild(svg('stop', { offset: '0%', 'stop-color': tone[0], 'stop-opacity': '.96' }));
+    g.appendChild(svg('stop', { offset: '65%', 'stop-color': tone[1], 'stop-opacity': '.90' }));
+    g.appendChild(svg('stop', { offset: '100%', 'stop-color': tone[2], 'stop-opacity': '.78' }));
     var defs = svg('defs'); defs.appendChild(g); s.appendChild(defs);
-    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: 'rgba(190,205,220,.48)', 'stroke-width': '.6', 'stroke-linejoin': 'round' }));
+    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: tone[2], 'stroke-opacity': '.58', 'stroke-width': '.7', 'stroke-linejoin': 'round' }));
     return { node: s, height: H, over: -over };
   }
 
@@ -400,12 +418,19 @@
         var node = el('div', w.kind === 'hat' ? 'xm-hat' : (w.kind === 'lights' ? 'xm-lights' : 'xm-cap'), { 'aria-hidden': 'true' });
         if (w.kind === 'hat') node.appendChild(buildHat());
 
-        // Put caps/hats inside the element they decorate. Viewport-fixed overlays drift
-        // on mobile browsers when the layout viewport and visual viewport differ.
-        var host = w.kind === 'hat' ? w.el.parentElement : (w.kind === 'lights' ? layer : w.el);
+        // Keep snow caps in the fixed decoration layer, not inside cards.
+        // This prevents :hover opacity, overflow and transforms from hiding them.
+        var host = w.kind === 'hat' ? w.el.parentElement : layer;
         var previousPosition = host && host !== layer ? host.style.position : '';
         var changedPosition = false;
-        if (host && host !== layer) {
+        if (w.kind === 'cap' || host === layer) {
+          node.style.position = 'fixed';
+          node.style.left = '0';
+          node.style.top = '0';
+          node.style.zIndex = String(opts.zIndex);
+          node.style.pointerEvents = 'none';
+          layer.appendChild(node);
+        } else if (host) {
           if (getComputedStyle(host).position === 'static') {
             host.style.position = 'relative';
             changedPosition = true;
@@ -414,11 +439,6 @@
           node.style.zIndex = '20';
           node.style.pointerEvents = 'none';
           host.appendChild(node);
-        } else {
-          node.style.position = 'fixed';
-          node.style.zIndex = String(opts.zIndex);
-          node.style.pointerEvents = 'none';
-          layer.appendChild(node);
         }
 
         var it = {
@@ -461,7 +481,7 @@
             if (!bars[b].el.contains(it.el) && r.top - 18 < bars[b].bottom) { visible = false; break; }
           }
         }
-        var fade = visible ? seenOpacity(it.el) : 0;
+        var fade = visible ? (it.kind === 'cap' ? 1 : seenOpacity(it.el)) : 0;
         if (fade < 0.02) visible = false;
         it.node.style.display = visible ? '' : 'none';
         if (!visible) continue;
@@ -475,9 +495,9 @@
             it.node.appendChild(cap.node);
             it.offY = cap.height; it.offX = cap.over;
           }
-          it.node.style.left = (-it.offX) + 'px';
-          it.node.style.top = (-it.offY) + 'px';
-          it.node.style.transform = 'none';
+          it.node.style.left = '0px';
+          it.node.style.top = '0px';
+          it.node.style.transform = 'translate3d(' + (r.left + it.offX) + 'px,' + (r.top - it.offY) + 'px,0)';
         } else if (it.kind === 'hat') {
           var size = Math.max(20, Math.min(72, r.height * 0.95));
           it.node.style.width = size + 'px';
