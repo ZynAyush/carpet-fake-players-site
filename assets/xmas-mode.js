@@ -333,35 +333,30 @@
 
   function buildCap(width, seed) {
     var r = rng(seed);
-    var over = -Math.min(16, width * 0.06), W = width + over * 2;
-    var H = Math.max(8, Math.min(14, width * 0.055));
-    var bumps = Math.max(2, Math.round(W / 22));
+    var over = Math.min(5, Math.max(2, width * 0.008)), W = width + over * 2;
+    // A thin, softly uneven dusting instead of the old thick snow-bank shape.
+    var H = Math.max(4, Math.min(6, width * 0.012));
+    var bumps = Math.max(3, Math.round(W / 55));
     var step = W / bumps;
-    var base = H + 3; // overlaps the element's top edge by 3px
-    var d = 'M0 ' + base + ' C0 ' + (H * 0.55) + ' ' + (step * 0.3) + ' ' + (H * 0.25) + ' ' + (step * 0.5) + ' ' + (H * 0.2);
+    var base = H + 1.2;
+    var d = 'M0 ' + base + ' C' + (step * 0.14) + ' ' + (H * 0.52) + ' ' +
+      (step * 0.28) + ' ' + (H * 0.30) + ' ' + (step * 0.5) + ' ' + (H * 0.34);
     for (var i = 1; i < bumps; i++) {
-      var x = step * (i + 0.5);
-      var y = H * (0.05 + r() * 0.35);
-      d += ' S' + (x - step * 0.5) + ' ' + (H * (0.25 + r() * 0.3)) + ' ' + x + ' ' + y;
+      var x = i * step;
+      var y = H * (0.12 + r() * 0.16);
+      d += ' S' + (x - step * 0.18) + ' ' + (H * (0.28 + r() * 0.12)) + ' ' + x + ' ' + y;
     }
-    d += ' C' + (W - step * 0.25) + ' ' + (H * 0.25) + ' ' + W + ' ' + (H * 0.55) + ' ' + W + ' ' + base;
-    // Wavy underside with a few small drips.
-    var drips = Math.max(1, Math.round(W / 60));
-    for (var k = drips - 1; k >= 0; k--) {
-      var dx = (W / drips) * k;
-      var dy = base + (k % 2 ? 2.5 + r() * 3 : 0.5);
-      d += ' Q' + (dx + W / drips / 2) + ' ' + (base + 1) + ' ' + dx + ' ' + dy;
-    }
-    d += ' Z';
-    var s = svg('svg', { width: W, height: base + 7, viewBox: '0 0 ' + W + ' ' + (base + 7) });
+    d += ' C' + (W - step * 0.28) + ' ' + (H * 0.30) + ' ' +
+      (W - step * 0.14) + ' ' + (H * 0.52) + ' ' + W + ' ' + base + ' Z';
+    var s = svg('svg', { width: W, height: base + 2, viewBox: '0 0 ' + W + ' ' + (base + 2) });
     var id = 'xm-cg' + seed;
     var g = svg('linearGradient', { id: id, x1: '0', y1: '0', x2: '0', y2: '1' });
-    g.appendChild(svg('stop', { offset: '0%', 'stop-color': '#ffffff' }));
-    g.appendChild(svg('stop', { offset: '55%', 'stop-color': '#f4f8fc' }));
-    g.appendChild(svg('stop', { offset: '100%', 'stop-color': '#d3e0ee' }));
+    g.appendChild(svg('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '.94' }));
+    g.appendChild(svg('stop', { offset: '65%', 'stop-color': '#f6f9fc', 'stop-opacity': '.86' }));
+    g.appendChild(svg('stop', { offset: '100%', 'stop-color': '#dfe7ef', 'stop-opacity': '.62' }));
     var defs = svg('defs'); defs.appendChild(g); s.appendChild(defs);
-    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: 'rgba(120,148,182,.55)', 'stroke-width': '1', 'stroke-linejoin': 'round' }));
-    return { node: s, height: H, over: over };
+    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: 'rgba(190,205,220,.48)', 'stroke-width': '.6', 'stroke-linejoin': 'round' }));
+    return { node: s, height: H, over: -over };
   }
 
   function buildHat() {

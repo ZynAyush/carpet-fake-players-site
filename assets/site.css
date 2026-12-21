@@ -797,11 +797,11 @@ html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
 
 /* Soft cursor spotlight: restrained on every theme and never blocks decorations. */
 :root{
-  --spotlight-color:rgba(96,193,125,.12);
-  --spotlight-size:360px;
+  --spotlight-color:rgba(96,193,125,.075);
+  --spotlight-size:320px;
 }
-html.light{--spotlight-color:rgba(77,152,98,.12);}
-html.oled{--spotlight-color:rgba(255,255,255,.09);}
+html.light{--spotlight-color:rgba(77,152,98,.07);}
+html.oled{--spotlight-color:rgba(255,255,255,.055);}
 body{background-image:none!important;}
 body::after{
   content:"";

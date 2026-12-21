@@ -52,7 +52,7 @@
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:'heavy',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
+    force:true,intensity:'heavy',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:false
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{
@@ -70,20 +70,6 @@
     xmasDecorations.toggle();
     updateSnowButtons(snowIsOn());
   }));
-  // Brush snow caps away from the item under the pointer, then restore on exit.
-  document.addEventListener('pointerover',e=>{
-    if(e.pointerType!=='mouse'||!snowIsOn())return;
-    const el=e.target.closest('[data-xmas-cap]');if(!el)return;
-    el.removeAttribute('data-xmas-cap');
-    xmasDecorations.refresh();
-  });
-  document.addEventListener('pointerout',e=>{
-    if(e.pointerType!=='mouse')return;
-    const el=e.target.closest('[data-xmas-cap]')||e.target.closest(xmasCapTargets);
-    if(!el||el.contains(e.relatedTarget))return;
-    el.setAttribute('data-xmas-cap','');
-    if(snowIsOn())xmasDecorations.refresh();
-  });
 
   const closeFlyouts=except=>{
     document.querySelectorAll(".VPNavFlyout.open").forEach(f=>{if(f!==except){f.classList.remove("open");f.querySelector(":scope > button")?.setAttribute("aria-expanded","false")}});
