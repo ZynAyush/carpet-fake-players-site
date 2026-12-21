@@ -1,6 +1,6 @@
 # Carpet Fake Players — Website
 
-Standalone official-style product website and documentation for [Carpet Fake Players](https://modrinth.com/plugin/carpetfakeplayer), the Paper and Purpur plugin by ZynAyush.
+Standalone official-style product website and documentation for [Carpet Fake Players](https://modrinth.com/plugin/carpetfakeplayers), the Paper and Purpur plugin by ZynAyush.
 
 ## Layout
 
@@ -32,9 +32,9 @@ GitHub Pages publishes the `main` branch from the repository root.
 
 ## Product links
 
-- Modrinth: https://modrinth.com/plugin/carpetfakeplayer
-- Source: https://github.com/ZynAyush/Carpet-Fake-Players
-- Issues: https://github.com/ZynAyush/Carpet-Fake-Players/issues
+- Modrinth: https://modrinth.com/plugin/carpetfakeplayers
+- Source: https://github.com/ZynAyush/CarpetFakePlayers
+- Issues: https://github.com/ZynAyush/CarpetFakePlayers/issues
 - Discord: https://discord.gg/gQzXVPCEp8
 
 Carpet Fake Players is All Rights Reserved (ARR).
