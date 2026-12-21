@@ -13,7 +13,7 @@
     root.dataset.theme=next;
     root.style.colorScheme=next==="light"?"light":"dark";
     const themeMeta=document.querySelector('meta[name="theme-color"]');
-    if(themeMeta)themeMeta.content=next==="light"?"#ffffff":next==="oled"?"#000000":"#1b1b1f";
+    if(themeMeta)themeMeta.content=next==="light"?"#e7eff7":next==="oled"?"#000000":"#1b1b1f";
     write("cfp-theme",next);
     const nextMode=themeOrder[(themeOrder.indexOf(next)+1)%themeOrder.length];
     const labels={dark:"Dark",light:"Light",oled:"OLED"};
@@ -48,11 +48,11 @@
   // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
   // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
   const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.VPDoc .custom-block,.doc-guide-grid>a,.VPDocNav a';
+  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.VPDoc .custom-block,.VPDoc pre,.VPDoc blockquote,.VPDoc table,.VPDoc .VPDocSection > h2,.VPDoc .VPDocSection > h3,.doc-guide-grid>a,.VPDocNav a,.VPDocFooter a';
   document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
   document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
   const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,intensity:'heavy',snow:true,lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:false
+    force:true,persist:false,intensity:'heavy',snow:true,snowColor:'auto',lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
   }):null;
   const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
   const updateSnowButtons=enabled=>{

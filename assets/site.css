@@ -822,3 +822,65 @@ body::after{
 @media (hover:none),(pointer:coarse){
   body::after{display:none;}
 }
+
+
+/* CFP winter light theme: cool blue surfaces keep white snowfall readable. */
+html.light,html[data-theme="light"]{
+  color-scheme:light;
+  --vp-c-bg:#e7eff7;
+  --vp-c-bg-alt:#dce7f1;
+  --vp-c-bg-elv:#f5f8fc;
+  --vp-c-bg-soft:#d3e0ec;
+  --vp-c-text-1:#172b3d;
+  --vp-c-text-2:#40576d;
+  --vp-c-text-3:#62788d;
+  --vp-c-divider:#8fa7bc;
+  --vp-c-divider-light:#b5c6d5;
+  --vp-c-brand-1:#356f9e;
+  --vp-c-brand-2:#2b5f89;
+  --vp-c-brand-3:#214b70;
+  --vp-c-green:#356f9e;
+  --vp-shadow:0 14px 35px rgba(32,58,82,.12);
+  --spotlight-color:rgba(91,151,205,.12);
+}
+html.light body,html[data-theme="light"] body{
+  background-color:#e7eff7!important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(147,190,226,.28),transparent 36%),
+    radial-gradient(ellipse at 88% 24%,rgba(181,205,229,.25),transparent 34%),
+    radial-gradient(ellipse at 72% 76%,rgba(210,224,239,.32),transparent 38%),
+    radial-gradient(ellipse at 20% 82%,rgba(160,190,218,.22),transparent 36%)!important;
+  background-attachment:fixed!important;
+}
+html.light .VPNav,html.light .VPNavBar,html.light .VPNavScreen,html.light .VPSidebar,
+html.light .VPContent,html.light .VPHome,html.light .VPDoc,html[data-theme="light"] .VPNav,
+html[data-theme="light"] .VPNavBar,html[data-theme="light"] .VPNavScreen,html[data-theme="light"] .VPSidebar,
+html[data-theme="light"] .VPContent,html[data-theme="light"] .VPHome,html[data-theme="light"] .VPDoc{
+  background-color:rgba(231,239,247,.94)!important;color:#172b3d!important;
+}
+html.light .VPFeature,html.light .VPCard,html.light .doc-guide-grid>a,html.light .VPDoc .custom-block,
+html.light .CFPHeroVisual,html.light .cfp-skin-panel,html.light .VPDoc pre,html.light .VPDoc blockquote,
+html[data-theme="light"] .VPFeature,html[data-theme="light"] .VPCard,html[data-theme="light"] .doc-guide-grid>a,
+html[data-theme="light"] .VPDoc .custom-block,html[data-theme="light"] .CFPHeroVisual,
+html[data-theme="light"] .cfp-skin-panel,html[data-theme="light"] .VPDoc pre,html[data-theme="light"] .VPDoc blockquote{
+  background:#d2e1ee!important;
+  border-color:#829db5!important;
+  color:#172b3d!important;
+  box-shadow:0 12px 28px rgba(38,65,91,.09)!important;
+}
+html.light .VPNavBar .title,html.light .VPNavBarMenuLink,html.light .VPNavScreen a,
+html.light .VPSidebar a,html.light .VPDoc h1,html.light .VPDoc h2,html.light .VPDoc h3,
+html[data-theme="light"] .VPNavBar .title,html[data-theme="light"] .VPNavBarMenuLink,
+html[data-theme="light"] .VPNavScreen a,html[data-theme="light"] .VPSidebar a,
+html[data-theme="light"] .VPDoc h1,html[data-theme="light"] .VPDoc h2,html[data-theme="light"] .VPDoc h3{color:#172b3d!important;}
+html.light .VPDoc p,html.light .VPDoc li,html.light .VPDoc td,html.light .VPDoc th,
+html[data-theme="light"] .VPDoc p,html[data-theme="light"] .VPDoc li,html[data-theme="light"] .VPDoc td,
+html[data-theme="light"] .VPDoc th{color:#40576d!important;}
+html.light a,html[data-theme="light"] a{color:#2b6594!important;}
+html.light .VPFooter,html[data-theme="light"] .VPFooter{background:rgba(220,231,241,.96)!important;}
+html.light .VPDoc table,html[data-theme="light"] .VPDoc table{border-color:#829db5!important;}
+html.light .VPDoc th,html[data-theme="light"] .VPDoc th{background:#c5d7e7!important;}
+html.light .VPDoc tr:nth-child(2n),html[data-theme="light"] .VPDoc tr:nth-child(2n){background:#dbe7f1!important;}
+html.light .VPSnowToggle,html.light .mobile-snow-toggle,html[data-theme="light"] .VPSnowToggle,
+html[data-theme="light"] .mobile-snow-toggle{background:#f5f8fc!important;color:#23435e!important;border-color:#829db5!important;}
+html.light .xm-toggle,html[data-theme="light"] .xm-toggle{border-color:#7894ad!important;color:#23435e!important;}
