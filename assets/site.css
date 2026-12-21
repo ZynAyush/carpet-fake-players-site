@@ -920,3 +920,13 @@ html[data-theme="light"] .mobile-snow-toggle{background:#f5f8fc!important;color:
 html.light .VPSnowToggle[aria-pressed="true"],html.light .VPSpotlightToggle[aria-pressed="true"],
 html.light .mobile-snow-toggle[aria-pressed="true"],html[data-theme="light"] .VPSnowToggle[aria-pressed="true"],
 html[data-theme="light"] .VPSpotlightToggle[aria-pressed="true"],html[data-theme="light"] .mobile-snow-toggle[aria-pressed="true"]{background:#d4e5f3!important;border-color:#356f9e!important;color:#173a57!important;}
+
+
+/* Tablet navigation keeps a compact spotlight icon beside the appearance switch. */
+@media (min-width:641px) and (max-width:1279px){
+  .VPNavBarAppearance{flex:0 0 92px!important;width:92px!important;gap:4px!important;}
+  .VPNavBarAppearance .VPSpotlightToggle{display:inline-flex!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;gap:0!important;}
+  .VPNavBarAppearance .VPSpotlightToggle>span{display:none!important;}
+  .VPNavBarAppearance .VPSpotlightToggle .control-icon{width:17px;height:17px;}
+  .VPNavBarAppearance .VPSwitchAppearance{flex:0 0 44px!important;width:44px!important;}
+}
