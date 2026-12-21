@@ -801,6 +801,14 @@ html.light .CFPHeroVisual,html[data-theme="light"] .CFPHeroVisual{
   --spotlight-size:320px;
 }
 html.light{--spotlight-color:rgba(77,152,98,.14);}
+html.light body,html.light body{background-color:#f8fafc!important;background-image:
+  radial-gradient(ellipse at 12% 18%,rgba(126,169,255,.20),transparent 34%),
+  radial-gradient(ellipse at 88% 24%,rgba(222,157,219,.18),transparent 32%),
+  radial-gradient(ellipse at 72% 76%,rgba(255,196,145,.17),transparent 36%),
+  radial-gradient(ellipse at 20% 82%,rgba(133,205,177,.19),transparent 34%)!important;
+  background-attachment:fixed!important;}
+html.light .VPNav,html.light .VPNavBar,html.light .VPContent,html.light .VPHome,html.light .VPDoc{background-color:transparent!important;}
+html.light .VPFooter{background:linear-gradient(180deg,rgba(238,244,255,.92),rgba(255,255,255,.96))!important;}
 html.oled{--spotlight-color:rgba(160,190,255,.075);}
 body{background-image:none!important;}
 body::after{

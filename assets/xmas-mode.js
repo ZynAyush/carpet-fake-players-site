@@ -187,20 +187,11 @@
     var canvas = el('canvas', 'xm-snow', { 'aria-hidden': 'true' });
     layer.appendChild(canvas);
     var ctx = canvas.getContext('2d');
-    var auto = opts.snowColor === 'auto', light, color, palette = [], edge, lastCheck = 0;
+    var auto = opts.snowColor === 'auto', light, color, edge, lastCheck = 0;
     function pickColor() {
       light = auto ? pageIsLight() : false;
-      if (auto) {
-        // Soft colour variation keeps the snowfall visible without turning it into confetti.
-        palette = light
-          ? ['#719bc8', '#917fc2', '#65a895', '#bd83a2']
-          : ['#b8e1ff', '#d7c8ff', '#b9efdf', '#ffd0e6'];
-        color = palette[0];
-      } else {
-        color = opts.snowColor;
-        palette = [color];
-      }
-      edge = light ? 'rgba(90,115,150,.45)' : null;
+      color = auto ? (light ? '#b8c9df' : '#ffffff') : opts.snowColor;
+      edge = light ? 'rgba(90,115,150,.38)' : null;
     }
     pickColor();
     var density = DENSITY[opts.intensity] || DENSITY.medium;
@@ -218,7 +209,6 @@
         amp: 6 + Math.random() * 18,
         freq: 0.4 + Math.random() * 0.8,
         phase: Math.random() * Math.PI * 2,
-        tone: Math.floor(Math.random() * 4),
         a: 0.35 + z * 0.6
       };
     }
@@ -255,7 +245,7 @@
         // Small, soft snow dots (no decorative crystal/snowflake shapes).
         ctx.beginPath();
         ctx.globalAlpha = f.a;
-        ctx.fillStyle = palette[f.tone % palette.length] || color;
+        ctx.fillStyle = color;
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         if (edge) {
@@ -361,19 +351,11 @@
     var s = svg('svg', { width: W, height: base + 2, viewBox: '0 0 ' + W + ' ' + (base + 2) });
     var id = 'xm-cg' + seed;
     var g = svg('linearGradient', { id: id, x1: '0', y1: '0', x2: '0', y2: '1' });
-    var tones = [
-      ['#d7eaff', '#a9d4ff', '#78b4ee'],
-      ['#e5ddff', '#c5b5ff', '#9b8de5'],
-      ['#d5f5ed', '#a7e8d7', '#70c5ad'],
-      ['#ffe1ef', '#ffc0dc', '#e99abb'],
-      ['#d8e8ff', '#b7cfff', '#8caeea']
-    ];
-    var tone = tones[Math.abs(seed) % tones.length];
-    g.appendChild(svg('stop', { offset: '0%', 'stop-color': tone[0], 'stop-opacity': '.96' }));
-    g.appendChild(svg('stop', { offset: '65%', 'stop-color': tone[1], 'stop-opacity': '.90' }));
-    g.appendChild(svg('stop', { offset: '100%', 'stop-color': tone[2], 'stop-opacity': '.78' }));
+    g.appendChild(svg('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '.96' }));
+    g.appendChild(svg('stop', { offset: '65%', 'stop-color': '#f4f8fc', 'stop-opacity': '.90' }));
+    g.appendChild(svg('stop', { offset: '100%', 'stop-color': '#dce7f2', 'stop-opacity': '.78' }));
     var defs = svg('defs'); defs.appendChild(g); s.appendChild(defs);
-    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: tone[2], 'stroke-opacity': '.58', 'stroke-width': '.7', 'stroke-linejoin': 'round' }));
+    s.appendChild(svg('path', { d: d, fill: 'url(#' + id + ')', stroke: 'rgba(165,185,208,.58)', 'stroke-width': '.7', 'stroke-linejoin': 'round' }));
     return { node: s, height: H, over: -over };
   }
 
