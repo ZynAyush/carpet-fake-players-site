@@ -1,40 +1,30 @@
 # Carpet Fake Players — Website
 
-Standalone official-style product website and documentation for [Carpet Fake Players](https://modrinth.com/mod/carpetfakeplayer), the Paper and Purpur plugin by ZynAyush.
+Official product website and documentation for **Carpet Fake Players**, a server-side fake-player plugin for Paper and Purpur.
 
-## Layout
+## Website
 
-The site reproduces the structural layout and responsive behavior of the Stonecutter documentation website:
-
-- Fixed 64px navigation with search, product/version menu, theme control, social links and layout settings.
-- Home page with a two-column hero and a four-column feature grid.
-- Documentation pages with a fixed left navigation rail, centered article column and right-side table of contents on desktop.
-- Tablet layout hides the right outline and turns the sidebar into an off-canvas drawer.
-- Mobile layout stacks the home hero, collapses feature cards to one column and provides a compact navigation screen and documentation drawer.
-- Keyboard-accessible search, theme switch, version menu, layout controls and scroll-aware navigation.
-
-## Routes
-
-- `/` — product home
+- `/` — premium product overview, interactive interface preview and searchable command reference
 - `/docs/` — documentation overview
-- `/docs/getting-started/`
-- `/docs/commands/`
-- `/docs/permissions/`
-- `/docs/configuration/`
-- `/docs/compatibility/`
-- `/docs/building/`
-- `/docs/troubleshooting/`
+- `/docs/getting-started/` — installation and first steps
+- `/docs/commands/` — documented command syntax
+- `/docs/permissions/` — permission nodes and ownership rules
+- `/docs/configuration/` — configuration reference
+- `/docs/compatibility/` — Minecraft, Paper/Purpur and Java compatibility
+- `/docs/building/` — build from source
+- `/docs/troubleshooting/` — common issues and release verification
 - `/changelog/` — release history
 
-## Publishing
+## Stack
 
-GitHub Pages publishes the `main` branch from the repository root.
+Static HTML, CSS and JavaScript. GitHub Pages publishes the `main` branch from the repository root. No build step or package installation is required. The home page uses the existing `skinview3d` browser bundle for its interactive character preview; all other interactions are dependency-free.
 
 ## Product links
 
-- Modrinth: https://modrinth.com/mod/carpetfakeplayer
+- Modrinth: https://modrinth.com/plugin/carpetfakeplayers
+- Published versions: https://modrinth.com/plugin/carpetfakeplayers/versions
 - Source: https://github.com/ZynAyush/CarpetFakePlayers
 - Issues: https://github.com/ZynAyush/CarpetFakePlayers/issues
 - Discord: https://discord.gg/gQzXVPCEp8
 
-Carpet Fake Players is All Rights Reserved (ARR).
+Product claims and command syntax should follow the canonical plugin README and version-specific documentation. Compatibility and command availability may vary by Minecraft target.
