@@ -168,7 +168,7 @@
     ["Troubleshooting","More","docs/troubleshooting/"],
     ["Release verification","More","docs/troubleshooting/#release-verification"],
     ["Release history","Releases","changelog/"],
-    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayer"]
+    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayers"]
   ];
   let activeResult=-1;
   const renderResults=q=>{
