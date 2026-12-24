@@ -320,4 +320,20 @@
     window.addEventListener("resize", renderVisible, {passive:true});
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, {once:true}); else boot();
+
+  // Copy command examples with accessible feedback.
+  document.querySelectorAll('[data-copy]').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      const value=button.getAttribute('data-copy')||'';
+      try{
+        await navigator.clipboard.writeText(value);
+        button.textContent='COPIED';
+        button.setAttribute('aria-label','Command copied');
+        window.setTimeout(()=>{button.textContent='COPY';button.setAttribute('aria-label','Copy command')},1500);
+      }catch(_){
+        button.textContent='SELECT';
+        button.setAttribute('aria-label','Clipboard unavailable; select the command manually');
+      }
+    });
+  });
 })();
