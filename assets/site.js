@@ -61,35 +61,6 @@
     });
   }
 
-  // Christmas mode: upstream xmas-mode library, one fixed preset, no settings UI.
-  // Track only stable, visible showcase surfaces. Avoid navbar controls and animated buttons.
-  const xmasCapSelector='[data-xmas-cap]';
-  const xmasCapTargets='.VPFeature,.VPCard,.CFPHeroVisual,.cfp-skin-panel,.VPDoc .custom-block,.VPDoc pre,.VPDoc blockquote,.VPDoc table,.VPDoc .VPDocSection > h2,.VPDoc .VPDocSection > h3,.doc-guide-grid>a,.VPDocNav a,.VPDocFooter a';
-  document.querySelectorAll(xmasCapTargets).forEach(el=>el.setAttribute('data-xmas-cap',''));
-  document.querySelectorAll('.skin-head-logo').forEach(el=>el.setAttribute('data-xmas-hat',''));
-  const xmasDecorations=window.XmasMode?window.XmasMode.init({
-    force:true,persist:false,intensity:'heavy',snow:true,snowColor:'auto',lights:false,caps:xmasCapSelector,hat:'[data-xmas-hat]',avoid:'.VPNavBar,.VPNavScreen',toggle:false,respectReducedMotion:true
-  }):null;
-  // Keep the control available, but start with decorations disabled on every page.
-  if(xmasDecorations)xmasDecorations.disable();
-  const snowIsOn=()=>!!(xmasDecorations&&xmasDecorations.enabled);
-  const updateSnowButtons=enabled=>{
-    root.classList.toggle('snow-mode',enabled);
-    document.querySelectorAll('[data-snow-toggle]').forEach(b=>{
-      b.setAttribute('aria-pressed',String(enabled));
-      b.setAttribute('aria-label',`Christmas mode ${enabled?'on':'off'}. Turn ${enabled?'off':'on'}.`);
-      b.title=`Christmas mode: ${enabled?'On':'Off'}`;
-      const state=b.querySelector('[data-snow-state]');if(state)state.textContent=enabled?'On':'Off';
-      b.classList.toggle('is-active',enabled);
-    });
-  };
-  updateSnowButtons(snowIsOn());
-  document.querySelectorAll('[data-snow-toggle]').forEach(b=>b.addEventListener('click',()=>{
-    if(!xmasDecorations)return;
-    xmasDecorations.toggle();
-    updateSnowButtons(snowIsOn());
-  }));
-
   const closeFlyouts=except=>{
     document.querySelectorAll(".VPNavFlyout.open").forEach(f=>{if(f!==except){f.classList.remove("open");f.querySelector(":scope > button")?.setAttribute("aria-expanded","false")}});
   };
