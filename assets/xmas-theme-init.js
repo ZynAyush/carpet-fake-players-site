@@ -2,10 +2,11 @@
 (() => {
   const start = () => {
     if (!window.XmasTheme) return;
-    const features = ["snowDots", "snowFlakes", "buttonSnow", "garland", "ornaments", "icicles", "snowPile"];
+    const features = ["snowDots", "snowFlakes", "buttonSnow", "garland", "icicles", "snowPile"];
     let enabled = false;
     try { enabled = localStorage.getItem("cfp-snow-mode") === "on"; } catch (_) {}
     const options = Object.fromEntries(features.map((key) => [key, enabled]));
+    options.ornaments = false;
     options.snowDensity = "medium";
     options.ornamentLength = "medium";
     window.XmasTheme.init(options);
