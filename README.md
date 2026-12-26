@@ -37,4 +37,4 @@ GitHub Pages publishes the `main` branch from the repository root.
 - Issues: https://github.com/ZynAyush/CarpetFakePlayers/issues
 - Discord: https://discord.gg/gQzXVPCEp8
 
-Carpet Fake Players is All Rights Reserved (ARR).
+Carpet Fake Players is licensed under the MIT License.
