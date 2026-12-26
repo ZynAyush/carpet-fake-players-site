@@ -1,0 +1,303 @@
+:root {
+  --xmas-snow-color: #ffffff;
+  --xmas-garland-green: #1e5f3a;
+  --xmas-garland-light: #ffd166;
+  --xmas-garland-red: #d64550;
+  --xmas-z: 9998;
+
+  /* decoration palette: bright and glowing on dark pages */
+  --xd-red: #e8505b;
+  --xd-gold: #f5c451;
+  --xd-green: #3cb371;
+  --xd-blue: #5a9bf0;
+  --xd-wire: #2f7d4f;
+  --xd-str: rgba(255, 255, 255, 0.5);
+  --xd-line: rgba(0, 0, 0, 0.28);
+  --xd-cane: #ffffff;
+  --xd-flake: #dff1ff;
+  --xd-snow: #f4f8fc;
+  --xd-ice-top: rgba(255, 255, 255, 0.95);
+  --xd-ice-bot: rgba(176, 218, 246, 0.7);
+  --xd-ice-stroke: transparent;
+  --xd-shadow: drop-shadow(0 0 5px rgba(255, 235, 190, 0.22));
+  --xd-glow: 4px;
+}
+
+/* deeper colors and soft shadows on light pages (class set by the script) */
+.xmas-on-light {
+  --xd-red: #c8323f;
+  --xd-gold: #d89a16;
+  --xd-green: #1f7d4b;
+  --xd-blue: #2d68b8;
+  --xd-wire: #1e5f3a;
+  --xd-str: rgba(60, 70, 90, 0.65);
+  --xd-line: rgba(25, 35, 55, 0.45);
+  --xd-flake: #4b82bf;
+  --xd-snow: #ffffff;
+  --xd-ice-bot: rgba(150, 198, 232, 0.8);
+  --xd-ice-stroke: rgba(100, 145, 190, 0.8);
+  --xd-shadow: drop-shadow(0 2px 2px rgba(20, 30, 50, 0.3));
+  --xd-glow: 0px;
+}
+
+/* ---------- Snowfall canvas ---------- */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--xmas-z);
+}
+
+/* ---------- Snow on buttons ---------- */
+.xmas-cap-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  z-index: 9996;
+}
+
+.xmas-cap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.xmas-sparkle {
+  animation: xmas-glint 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes xmas-glint {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.5); }
+}
+
+.xmas-cap svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(20, 35, 60, 0.3));
+}
+
+.xmas-snow-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle, #ffffff 30%, rgba(255, 255, 255, 0) 72%);
+  color: var(--xmas-snow-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  text-align: center;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+.xmas-snow-clump {
+  background: radial-gradient(circle at 40% 35%, #ffffff 40%, #dcecf5 78%, rgba(220, 236, 245, 0) 100%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+}
+
+/* light pages get coloured snow (the script sets --xs per piece) */
+.xmas-on-light .xmas-snow-particle {
+  background: radial-gradient(circle, var(--xs, #9ec5ee) 30%, rgba(158, 197, 238, 0) 72%);
+  color: var(--xs, #7fa8dc);
+}
+
+.xmas-on-light .xmas-snow-clump {
+  background: radial-gradient(circle at 40% 35%, #ffffff 35%, var(--xs, #9ec5ee) 85%, rgba(158, 197, 238, 0) 100%);
+  filter: drop-shadow(0 1px 1px rgba(30, 60, 110, 0.35));
+}
+
+.xmas-pile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9995;
+  filter: drop-shadow(0 -1px 2px rgba(20, 35, 60, 0.25));
+}
+
+/* ---------- Hanging garland ---------- */
+.xmas-garland {
+  position: fixed;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  pointer-events: none;
+  z-index: 9997;
+  overflow: visible;
+}
+
+.xmas-garland svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.xmas-garland .xmas-light {
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+
+.xmas-wire {
+  stroke: var(--xd-wire);
+}
+
+.xmas-sock {
+  fill: #3a3f47;
+}
+
+.xmas-light .xo-red { filter: drop-shadow(0 0 var(--xd-glow) var(--xd-red)); }
+.xmas-light .xo-gold { filter: drop-shadow(0 0 var(--xd-glow) var(--xd-gold)); }
+.xmas-light .xo-green { filter: drop-shadow(0 0 var(--xd-glow) var(--xd-green)); }
+.xmas-light .xo-blue { filter: drop-shadow(0 0 var(--xd-glow) var(--xd-blue)); }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- Ornaments and icicles ---------- */
+.xo-red { fill: var(--xd-red); }
+.xo-gold { fill: var(--xd-gold); }
+.xo-green { fill: var(--xd-green); }
+.xo-blue { fill: var(--xd-blue); }
+.xo-s { stroke: var(--xd-line); stroke-width: 0.8; }
+
+.xmas-orn-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9995;
+  filter: var(--xd-shadow);
+}
+
+.xmas-orn {
+  position: absolute;
+  top: 0;
+  transform-origin: 24px 0;
+  animation: xmas-sway var(--dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.xmas-orn svg {
+  display: block;
+  overflow: visible;
+}
+
+.xmas-str {
+  stroke: var(--xd-str);
+  stroke-width: 1.2;
+}
+
+@keyframes xmas-sway {
+  from { transform: rotate(calc(var(--amp, 3deg) * -1)); }
+  to { transform: rotate(var(--amp, 3deg)); }
+}
+
+.xmas-icicles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 9994;
+  filter: var(--xd-shadow);
+}
+
+.xmas-icicles svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-orn,
+  .xmas-garland .xmas-light,
+  .xmas-sparkle {
+    animation: none;
+  }
+}
+
+/* ---------- Control panel ---------- */
+.xmas-controls {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10001;
+  font-family: system-ui, sans-serif;
+}
+
+.xmas-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #111317;
+  color: #fff;
+  border: 1px solid #2a2d33;
+  border-radius: 999px;
+  padding: 6px 8px 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  user-select: none;
+}
+
+.xmas-toggle .xmas-toggle-icon {
+  font-size: 14px;
+}
+
+.xmas-toggle .xmas-toggle-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: #3a3d44;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.xmas-toggle .xmas-toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.xmas-toggle[aria-pressed="true"] .xmas-toggle-switch {
+  background: #3a8f5a;
+}
+
+.xmas-toggle[aria-pressed="true"] .xmas-toggle-switch::after {
+  transform: translateX(14px);
+}
+
+.xmas-toggle .xmas-toggle-state {
+  width: 24px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.xmas-cycle {
+  padding: 6px 14px;
+}
+
+.xmas-cycle .xmas-cycle-value {
+  font-weight: 600;
+  color: #8ec6ff;
+}
